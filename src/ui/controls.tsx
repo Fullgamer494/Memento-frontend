@@ -1,0 +1,16 @@
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Icon } from "./Icon";
+export function Brand() { return <span className="brand functional-brand"><img src="/assets/figma/brand-memento.png" width="137" height="22" alt="Memento" /></span>; }
+export function MainButton({ children, onClick, disabled = false, tone = "ink", type = "button" }: { children: ReactNode; onClick?: () => void; disabled?: boolean; tone?: string; type?: "button" | "submit" }) {
+  return <button className={`main-button button-${tone}`} type={type} onClick={onClick} disabled={disabled}><span>{children}</span><b><Icon name="chevron-right" /></b></button>;
+}
+export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
+  const id = useId(); const root = useRef<HTMLLabelElement>(null); const [error, setError] = useState("");
+  useEffect(() => { const node = root.current; const update = (event: Event) => setError((event as CustomEvent<string>).detail); node?.addEventListener("memento:validation", update); return () => node?.removeEventListener("memento:validation", update); }, []);
+  const control = isValidElement<Record<string, unknown>>(children) ? cloneElement(children, {
+    "aria-labelledby": children.props["aria-labelledby"] ?? `${id}-label`,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": [children.props["aria-describedby"], hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined,
+  }) : children;
+  return <label ref={root} className={`field ${error ? "field-invalid" : ""}`}><span id={`${id}-label`}>{label}</span>{control}{hint && <small id={`${id}-hint`}>{hint}</small>}{error && <small className="field-error" id={`${id}-error`}>{error}</small>}</label>;
+}

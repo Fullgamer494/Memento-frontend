@@ -1,0 +1,53 @@
+{
+  "purpose": "Illustrative examples, separate from user content",
+  "sources": [
+    {
+      "file": "beach-picnic.jpg",
+      "author": "Kampus Production",
+      "source": "https://www.pexels.com/photo/a-group-of-friends-sitting-on-a-picnic-blanket-while-having-fun-7568999/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 146044,
+      "sha256": "48ada4b13827464a7bfbc77d9a53730613cf982f387ee1571d565aa330254c61"
+    },
+    {
+      "file": "laughing.jpg",
+      "author": "Ashford Marx",
+      "source": "https://www.pexels.com/photo/laughing-friends-having-fun-on-picnic-7150075/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 169305,
+      "sha256": "b043f37ebd74fb46e0e6a8849590f5a49d27f5aacb901807df8c5ec574df4247"
+    },
+    {
+      "file": "friends.jpg",
+      "author": "Helena Lopes",
+      "source": "https://www.pexels.com/photo/friends-enjoying-outdoor-picnic-with-beer-and-snacks-27177804/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 148996,
+      "sha256": "ca4c7a5b05d36e9cf9e36045a69df686bfe1810122d94375166078c270043fcc"
+    },
+    {
+      "file": "bonfire.jpg",
+      "author": "Kindel Media",
+      "source": "https://www.pexels.com/photo/group-of-friends-sitting-in-front-of-fire-pit-7148995/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 86507,
+      "sha256": "c9f79de1a08e234836c8e9b7f8ed31cdd11b10e24b19d93086d9ec783357131d"
+    },
+    {
+      "file": "beach-story.mp4",
+      "author": "Kampus Production",
+      "source": "https://www.pexels.com/video/group-of-friends-dancing-together-7566857/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 3437265,
+      "sha256": "b44856f75bea5b84e9441105569266a3951839c7904160aea206101f3d494a43"
+    },
+    {
+      "file": "video-poster.jpg",
+      "author": "Kampus Production",
+      "source": "https://www.pexels.com/video/group-of-friends-dancing-together-7566857/",
+      "license": "https://www.pexels.com/license/",
+      "bytes": 56818,
+      "sha256": "85f08cfbbc4e3a65b60e23dcaf8e9f254912448f122030c0f78831ae10f87c99"
+    }
+  ]
+}
