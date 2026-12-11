@@ -1,0 +1,115 @@
+[
+  {
+    "repo": "anthropics/skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "folder": "skills/frontend-design",
+    "files": 2,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "anthropics/skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "folder": "skills/webapp-testing",
+    "files": 6,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "scripts/"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "folder": "skills/canvas-design",
+    "files": 83,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "anthropics/skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "folder": "skills/theme-factory",
+    "files": 13,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "folder": "skills/react-best-practices",
+    "files": 76,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "folder": "skills/composition-patterns",
+    "files": 14,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "folder": "skills/web-design-guidelines",
+    "files": 2,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "curl ",
+      "https://"
+    ]
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "folder": "skills/.curated/playwright",
+    "files": 9,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "npx ",
+      "npm install",
+      "https://",
+      "scripts/"
+    ]
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "folder": "skills/.curated/playwright-interactive",
+    "files": 6,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "npx ",
+      "npm install"
+    ]
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "folder": "skills/.curated/figma",
+    "files": 8,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": []
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "folder": "skills/.curated/figma-implement-design",
+    "files": 6,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "https://"
+    ]
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "folder": "skills/.curated/screenshot",
+    "files": 11,
+    "state": "descargada; no ejecutada ni activada",
+    "review_flags": [
+      "scripts/"
+    ]
+  }
+]
