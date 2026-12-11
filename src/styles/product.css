@@ -234,7 +234,6 @@ body:has(.functional-app) { background: var(--surface-soft); }
   .functional-main.has-sidebar { padding-left: 76px; }
   .functional-sidebar { width: 76px; padding: 20px 9px 13px; }
   .functional-sidebar-brand { padding: 0 9px; margin-bottom: 33px; }
-  .functional-sidebar-brand .brand > span:last-child { display: none; }
   .functional-sidebar nav button { flex-direction: column; justify-content: center; gap: 2px; padding: 5px 2px; font-size: 12px; text-align: center; }
   .functional-sidebar nav button span { font-size: 18px; }
   .functional-sidebar-create { width: 48px; height: 48px; min-height: 48px; align-self: center; padding: 0; overflow: hidden; font-size: 0; }

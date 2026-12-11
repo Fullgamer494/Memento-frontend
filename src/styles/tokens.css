@@ -68,7 +68,9 @@ input, textarea, select { min-width: 0; }
 .field textarea { resize: vertical; }
 .field small { font-size: 12px; color: var(--muted); font-weight: 400; }
 .brand { display: inline-flex; align-items: center; }
-.functional-brand img { display: block; width: 137px; height: 22px; object-fit: contain; }
+.functional-brand { align-items: center; gap: 8px; color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+.functional-brand picture { display: flex; flex: 0 0 auto; }
+.functional-brand img { display: block; width: 36px; height: 23px; object-fit: contain; }
 .main-button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 8px 8px 8px 22px; border: 0; border-radius: 99px; background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 700; text-align: left; }
 .main-button > b { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: var(--coral); color: var(--ink); }
 .button-coral { background: var(--coral); color: var(--ink); }

@@ -32,6 +32,8 @@ El backend debe tener `CORS_ORIGIN=http://localhost:5173` y `APP_URL=http://loca
 
 ## UI y comprobación visual
 
+La marca compartida usa el original `logo.png`, conservado sin cambios. Las variantes de `public/assets/brand` eliminan su margen transparente y conservan colores y transparencia: WebP de 144 px (9.05 KB, un 96.6 % menos que los 265.38 KB originales), PNG de respaldo y favicons PNG de 32/48 px. `Brand` aplica el mismo símbolo en landing, acceso, navegación, carga y configuración; `index.html` declara los iconos de pestaña y Apple Touch de 180 px.
+
 El acceso HTTP y los hooks permanecen separados de la presentación. Los componentes compartidos están en src/ui; Mis Mementos está en src/features/mementos; la landing y los formularios de acceso están en src/features/access. src/main.tsx importa las hojas de estilo en orden: fuente base, tokens, vistas, componentes estilos públicos y experience.css para movimiento y feedback. Las importaciones directas evitan depender de la resolución relativa de @import en PostCSS. Los SVG de la interfaz proceden de assets/lucide y conservan su licencia local.
 
 Build: npm.cmd run build.

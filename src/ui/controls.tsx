@@ -1,6 +1,6 @@
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
-export function Brand() { return <span className="brand functional-brand"><img src="/assets/figma/brand-memento.png" width="137" height="22" alt="Memento" /></span>; }
+export function Brand() { return <span className="brand functional-brand"><picture><source srcSet="/assets/brand/memento-mark.webp" type="image/webp" /><img src="/assets/brand/memento-mark.png" width="36" height="23" alt="Memento" decoding="async" /></picture><span className="brand-wordmark" aria-hidden="true">memento</span></span>; }
 export function MainButton({ children, onClick, disabled = false, tone = "ink", type = "button" }: { children: ReactNode; onClick?: () => void; disabled?: boolean; tone?: string; type?: "button" | "submit" }) {
   return <button className={`main-button button-${tone}`} type={type} onClick={onClick} disabled={disabled}><span>{children}</span><b><Icon name="chevron-right" /></b></button>;
 }

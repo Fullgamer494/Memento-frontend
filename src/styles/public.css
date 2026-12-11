@@ -80,7 +80,8 @@
 @media (max-width:720px) {
   .welcome-page, .access-page { padding: 20px 20px 36px; }
   .access-header { gap: 20px; min-height: 44px; }
-  .access-header .functional-brand img { width: 125px; height: auto; }
+  .access-header .functional-brand { font-size: 22px; }
+  .access-header .functional-brand img { width: 32px; height: 21px; }
   .access-header .functional-button { min-height: 44px; padding: 10px 16px; }
   .welcome-hero { grid-template-columns: minmax(0,1fr); gap: 32px; margin-top: 36px; }
   .welcome-copy { padding: 0; }
