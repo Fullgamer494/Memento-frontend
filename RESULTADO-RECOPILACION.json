@@ -1,0 +1,19 @@
+{
+  "resources": 91,
+  "http_ok": 83,
+  "http_unverified": 8,
+  "svg": 45,
+  "skills_downloaded": 12,
+  "downloads_failed": [
+    {
+      "path": "assets/lucide/music.svg",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/music.svg",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "assets/lucide/trash-2.svg",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/trash-2.svg",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

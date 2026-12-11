@@ -1,0 +1,2332 @@
+[
+  {
+    "path": "assets/lucide/camera.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/camera.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/camera.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3",
+    "bytes": 437
+  },
+  {
+    "path": "assets/lucide/party-popper.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/party-popper.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/party-popper.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "f0e825a29403a2139e8f156ad5c186f6665aa29ea9ea7ee29a06c708957c4a74",
+    "bytes": 714
+  },
+  {
+    "path": "assets/lucide/music.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/music.svg",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "assets/lucide/clapperboard.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/clapperboard.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/clapperboard.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "e4d78946cda7812f13c431c68b6d4d0077a92217c7f468667a203f237e247d7e",
+    "bytes": 429
+  },
+  {
+    "path": "assets/lucide/mic.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/mic.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/mic.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
+    "bytes": 326
+  },
+  {
+    "path": "assets/lucide/video.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/video.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/video.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "d4fb6587f282c1152b953fe9494cd8ccafdf1e9f44957fbb7fe8dc7af0457597",
+    "bytes": 350
+  },
+  {
+    "path": "assets/lucide/images.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/images.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/images.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "f853679adfac703296d71cf0a55945af93144927bc50c9ce72eac809300aad8c",
+    "bytes": 445
+  },
+  {
+    "path": "assets/lucide/film.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/film.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/film.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "85cfa80821b34f512bd401a1249957c9f2f612497602ecc31dff39517823ee52",
+    "bytes": 432
+  },
+  {
+    "path": "assets/lucide/heart.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/heart.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/heart.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52",
+    "bytes": 373
+  },
+  {
+    "path": "assets/lucide/image-plus.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/image-plus.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/image-plus.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "19a5bef8f17d2397b2c41422553f53746e7c8ad9886a11e7ad397c5371368ec0",
+    "bytes": 421
+  },
+  {
+    "path": "assets/lucide/download.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/download.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/download.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "3daeee13ded5a3afa2198b1bb4e2262d163922f97d96ac6ff9953e8ed4fe039d",
+    "bytes": 318
+  },
+  {
+    "path": "assets/lucide/user-plus.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/user-plus.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/user-plus.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "4838b7bc545a9fd67e7c587803b09186aa44fc4c76c444fd4a44008ff926291f",
+    "bytes": 383
+  },
+  {
+    "path": "assets/lucide/users.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/users.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/users.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "eeed488a1ec95ba730dd69996536fb65061d6ea273afb2429ae47e65eebf401c",
+    "bytes": 383
+  },
+  {
+    "path": "assets/lucide/eye.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/eye.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/eye.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "5bf90197dd7629cad64a2e48d1186a71559deb6121207d10e3dc5b19ebaffdcf",
+    "bytes": 360
+  },
+  {
+    "path": "assets/lucide/upload.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/upload.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/upload.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "42816ee1fa0e9d3b82272a97615c1e562b0e9de64780ebf21963bc1db0ceffd1",
+    "bytes": 318
+  },
+  {
+    "path": "assets/lucide/link.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/link.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/link.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "604dce535fd3ee991fbb0444c22f9c0ae7f41b8b035c83cc34455fd3894f7198",
+    "bytes": 384
+  },
+  {
+    "path": "assets/lucide/calendar.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/calendar.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/calendar.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "312ac8e715ac2b71bcc942dec2e8de9c1929085474f08885af35b563f6aa7a0b",
+    "bytes": 329
+  },
+  {
+    "path": "assets/lucide/check.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/check.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/check.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "7f33acc9a77a61659531044525fc008edebe215bf4dcf1c789c8674ad3277db0",
+    "bytes": 239
+  },
+  {
+    "path": "assets/lucide/share-2.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/share-2.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/share-2.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "de283acf45610a564ade56bc55bb94e7cf4040bc942efe9163fd98cdfe07672c",
+    "bytes": 418
+  },
+  {
+    "path": "assets/lucide/lock.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/lock.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/lock.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "d2cfe60cac8deaef36442b5c8218c1e61abe18222784b2a370ea090d13fca840",
+    "bytes": 309
+  },
+  {
+    "path": "assets/lucide/circle-check.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/circle-check.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/circle-check.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "9711e045a5999f8a3b0782eb88e09b04e0559bc7b379dcc0a4ae645223e10345",
+    "bytes": 278
+  },
+  {
+    "path": "assets/lucide/trash-2.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/trash-2.svg",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "assets/lucide/volume-x.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/volume-x.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/volume-x.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "f382e421b7aae01172989f2b749ee87e44c0c82c16970b13a9ad5a323b613be0",
+    "bytes": 443
+  },
+  {
+    "path": "assets/lucide/arrow-right.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/arrow-right.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/arrow-right.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9",
+    "bytes": 261
+  },
+  {
+    "path": "assets/lucide/grip-vertical.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/grip-vertical.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/grip-vertical.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "ddf3a20c45869614f7b49dd14c5cbaba026d4155382e30b0ae8418f31c1ce2c5",
+    "bytes": 413
+  },
+  {
+    "path": "assets/lucide/settings.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/settings.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/settings.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b",
+    "bytes": 586
+  },
+  {
+    "path": "assets/lucide/arrow-left.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/arrow-left.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/arrow-left.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "c5f4b88076108eb1a0d95336e1aa7e7bb1419a3a92af96f6247d88cd3456f933",
+    "bytes": 262
+  },
+  {
+    "path": "assets/lucide/volume-2.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/volume-2.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/volume-2.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "fb404f9c128a0579de67b399177631e5edb3502fdc247ceb30e8b15754b46071",
+    "bytes": 476
+  },
+  {
+    "path": "assets/lucide/sparkles.svg",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sparkles.svg",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sparkles.svg",
+    "license": "ISC/MIT; ver LICENSE",
+    "author": "Lucide contributors / Feather contributors",
+    "sha256": "f5499f33f09d7158151e9bd2ec0faf79ff8fb57292f84fdd7286d96d0f0424d8",
+    "bytes": 567
+  },
+  {
+    "path": "assets/lucide/LICENSE",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE",
+    "resolved_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE",
+    "license": "ISC/MIT",
+    "author": "Lucide contributors",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "bytes": 3208
+  },
+  {
+    "path": "assets/openmoji/1F4F7.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4F7.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4F7.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "9e3990ec197bcbad99beed791e7605def1d64c8ac80f276dfb61580fd4badbc3",
+    "bytes": 2686
+  },
+  {
+    "path": "assets/openmoji/1F3AC.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3AC.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3AC.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "a090412bee1651c295b4ef247d45479d683c744ed52163b7bd94a8e8e66de368",
+    "bytes": 4479
+  },
+  {
+    "path": "assets/openmoji/1F389.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F389.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F389.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "8d3aa4064d03573fcae49e6d06a18b5befead4f129911cd4662be57cfafcf074",
+    "bytes": 2725
+  },
+  {
+    "path": "assets/openmoji/1F388.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F388.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F388.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "292b774432c26e39c70ca5d9ba42b8bc87aece3616dd35224d01b72ca9c9afac",
+    "bytes": 1495
+  },
+  {
+    "path": "assets/openmoji/1F49B.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F49B.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F49B.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "1ef14f946334a0d27eeff7bce7c2cf99773a6f5cf49589d671b37897fb01b4c7",
+    "bytes": 911
+  },
+  {
+    "path": "assets/openmoji/1F3B5.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3B5.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3B5.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "2cbf924ad24a25f62f53bb62e67353c2937f03bfe5dc784635b464c9b0d7dccb",
+    "bytes": 1349
+  },
+  {
+    "path": "assets/openmoji/1F30D.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F30D.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F30D.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "0a68747c6c59b68024885df41a1dd46fef36f4d7db014c27c9713558a56a40ac",
+    "bytes": 3990
+  },
+  {
+    "path": "assets/openmoji/1F5BC.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F5BC.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F5BC.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "406ab517a7b77e999977efb72174496073dd5ae4b76b2ee3d2a5dd67990f2cd1",
+    "bytes": 2124
+  },
+  {
+    "path": "assets/openmoji/1F4F8.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4F8.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4F8.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "ca52b1a2e9e4e81df6f7670c864961b603ebc0ba4b97f57606a3fbaae56c56cb",
+    "bytes": 3905
+  },
+  {
+    "path": "assets/openmoji/1F3D6.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3D6.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F3D6.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "e3504c1da52e97932ddd157c41566f0851ee3790433c7e437007f1126e8158ca",
+    "bytes": 2553
+  },
+  {
+    "path": "assets/openmoji/2728.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/2728.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/2728.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "76228cbcc43f550920f5913a32efd87356abb454c904f272d13bc0f317228cbd",
+    "bytes": 4695
+  },
+  {
+    "path": "assets/openmoji/1F4DA.svg",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4DA.svg",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F4DA.svg",
+    "license": "CC-BY-SA-4.0; atribuir y preservar licencia de adaptaciones",
+    "author": "OpenMoji contributors",
+    "sha256": "19e62bc161f15bfa985536ae256eaa41106f39d26c495cac0fd935b08eabeaef",
+    "bytes": 2364
+  },
+  {
+    "path": "assets/openmoji/LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/LICENSE.txt",
+    "resolved_url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/LICENSE.txt",
+    "license": "CC-BY-SA-4.0",
+    "author": "OpenMoji contributors",
+    "sha256": "5e436ff8ffbb77d8607220e9bce20c8915d860010feeb6c1ebef5a85688e9b39",
+    "bytes": 20137
+  },
+  {
+    "path": "assets/open-peeps/peep-1.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c433d3681a7a3d6205_logo-sketch.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c433d3681a7a3d6205_logo-sketch.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "f821e29f4d3a118fbdd97ae06fa20d879cf8d966afe44d5a053c09380e9088a7",
+    "bytes": 2632
+  },
+  {
+    "path": "assets/open-peeps/peep-2.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c416879cfa0fc96689_logo-figma.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c416879cfa0fc96689_logo-figma.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "ab64ed884b8192f32382a7109144cc70cfab3ce3ef4756be7aea41a7b3f546b4",
+    "bytes": 2357
+  },
+  {
+    "path": "assets/open-peeps/peep-3.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c433d36859d13d6204_logo-xd.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c433d36859d13d6204_logo-xd.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "959408c3a3f464c7f3c7f38018c1428cbf4cad7b82968c79dcdfcdf624625754",
+    "bytes": 3591
+  },
+  {
+    "path": "assets/open-peeps/peep-4.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c4258ffe29268f3b1d_logo-studio.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5333c4258ffe29268f3b1d_logo-studio.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "70ebfeb11ebefa1b350c912f24e9faa66a8203eacbdd6a6d0203df6772cd7efc",
+    "bytes": 1154
+  },
+  {
+    "path": "assets/open-peeps/peep-5.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5ee84ffb67164de36645a3bc_happy.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5ee84ffb67164de36645a3bc_happy.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "ef34cb155b3c3686efed39b03d1cb5ae658beda3afc54623167bde0234e4bbd1",
+    "bytes": 4155
+  },
+  {
+    "path": "assets/open-peeps/peep-6.svg",
+    "source": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5346352c16e8d69e1649f2_cover_hero-1.svg",
+    "resolved_url": "https://cdn.prod.website-files.com/5e51b3b0337309d672efd94c/5e5346352c16e8d69e1649f2_cover_hero-1.svg",
+    "license": "CC0; https://www.openpeeps.com/",
+    "author": "Pablo Stanley",
+    "sha256": "4ce3fc588a1a6448969b7068828843f05efc9b2ed6da347f495f510c7eea6640",
+    "bytes": 3646711
+  },
+  {
+    "path": "fuentes/foley-agents.md",
+    "source": "https://usefoley.dev/agents.md",
+    "resolved_url": "https://usefoley.dev/agents.md",
+    "license": "Documento oficial; referencia de integración",
+    "author": "Foley",
+    "sha256": "f261d9393ebbd814a48cf53f09fc2ed7164943db447722f6fb45491cfc68d33a",
+    "bytes": 7808
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/frontend-design/LICENSE.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "bytes": 10174,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/frontend-design/SKILL.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+    "bytes": 9390,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/LICENSE.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+    "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+    "bytes": 11345,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/SKILL.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md",
+    "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+    "bytes": 3913,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/examples/console_logging.py",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/console_logging.py",
+    "sha256": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+    "bytes": 1027,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/examples/element_discovery.py",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/element_discovery.py",
+    "sha256": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+    "bytes": 1463,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/examples/static_html_automation.py",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/static_html_automation.py",
+    "sha256": "9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064",
+    "bytes": 953,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/webapp-testing/scripts/with_server.py",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/scripts/with_server.py",
+    "sha256": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd",
+    "bytes": 3693,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/LICENSE.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/LICENSE.txt",
+    "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+    "bytes": 11345,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/SKILL.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/SKILL.md",
+    "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+    "bytes": 11939,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt",
+    "sha256": "8ddd61b18ba2c0d0dbe4a691cf5f1a0673f473d02fa0546e67ee88c006aeff6e",
+    "bytes": 4373,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf",
+    "sha256": "65e6f89df58f68fd905b3add34a79dd6106aa3b3044df0dad9676fff53d504b9",
+    "bytes": 165848,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf",
+    "sha256": "b43bcd198b9fdf717dd42aa61a34dba32e01aceaeae659d689afd0ca52c37ea2",
+    "bytes": 94528,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BigShoulders-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BigShoulders-OFL.txt",
+    "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f",
+    "bytes": 4397,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf",
+    "sha256": "18a879fc71978a4447150705caf880a9da3860083c259fd29e6dc03057b6842a",
+    "bytes": 94396,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Boldonse-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Boldonse-OFL.txt",
+    "sha256": "45cc82ab4032273c0924025ffcf8f0665a68e1a5955e3f7247e5daf1deeb1326",
+    "bytes": 4390,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Boldonse-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Boldonse-Regular.ttf",
+    "sha256": "cc2e540604565c0f90a7d8d46194a2f42fc9c45512cd2e39bf03b50eb68c35a4",
+    "bytes": 77168,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+    "sha256": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+    "bytes": 90952,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BricolageGrotesque-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BricolageGrotesque-OFL.txt",
+    "sha256": "0e4f4eb8534bc66a76aca13dd19c1f9731b2008866b29ccff182b764649df9b4",
+    "bytes": 4403,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+    "sha256": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6",
+    "bytes": 90920,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/CrimsonPro-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/CrimsonPro-Bold.ttf",
+    "sha256": "48f191e38355c8db100eb3ce157c20f9302a3b9a37b44a660f77ecfce3986609",
+    "bytes": 107352,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/CrimsonPro-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/CrimsonPro-Italic.ttf",
+    "sha256": "52318db3526b644e6efa60be0b3ca5a50e40fbe8bd026c261e0aa206f0772267",
+    "bytes": 108828,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/CrimsonPro-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/CrimsonPro-OFL.txt",
+    "sha256": "35680d14547b6748b6f362a052a46d22764ce5eccf96e18b74f567bb2ee58114",
+    "bytes": 4394,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/CrimsonPro-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/CrimsonPro-Regular.ttf",
+    "sha256": "48fad08cb1917a7b2f2c6fe5135d6c07743a6663cf7631ec4481108aaf081422",
+    "bytes": 106696,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/DMMono-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/DMMono-OFL.txt",
+    "sha256": "bfe7842fcb88323e2981e24710c25202677385a8c75fb6a87217b275a0247ae3",
+    "bytes": 4392,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/DMMono-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/DMMono-Regular.ttf",
+    "sha256": "f98ada968dc3b6b2c08d3f5caaf266977df0bfe0929372b93df5a06cf2ace450",
+    "bytes": 48852,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/EricaOne-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/EricaOne-OFL.txt",
+    "sha256": "e0de629968b52255548d5fafcf30b24ff9edae0eda362380755a75816404d0fa",
+    "bytes": 4410,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/EricaOne-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/EricaOne-Regular.ttf",
+    "sha256": "db1d89e80e33a8a01beaaac7a85df582857d24a43f1e181461aa7ff5d701476a",
+    "bytes": 24872,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/GeistMono-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/GeistMono-Bold.ttf",
+    "sha256": "75c0828d5c1ee44b9ef9f4df577bf41595ec362e2ea3f1e558590c9e92c7949d",
+    "bytes": 78304,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/GeistMono-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/GeistMono-OFL.txt",
+    "sha256": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4",
+    "bytes": 4388,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/GeistMono-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/GeistMono-Regular.ttf",
+    "sha256": "a55c1b51cda4afeab9e471e7947b85a20f7c8831d7e6b1470c1b7fbdc0f0f15e",
+    "bytes": 78232,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Gloock-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Gloock-OFL.txt",
+    "sha256": "c0a3f3125ac491ef3d1f09f401be4834c646562f647e44f2bcbc49f0466c656d",
+    "bytes": 4381,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+    "sha256": "e86b4ce66dbd3f1f83eee8db99ec96e0da1128c3f53df0e9b3b7472025dfe960",
+    "bytes": 95156,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+    "sha256": "dbd2a2fb024579438d6400a84e57579bfd2dbe67c306c8fd9fde92a61e4f2eea",
+    "bytes": 136008,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexMono-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexMono-OFL.txt",
+    "sha256": "5294ce778857e1eb02e830b6ab06435537d38f43055327e73d03a2d4d57d5123",
+    "bytes": 4363,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+    "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+    "bytes": 133796,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+    "sha256": "b8d294e9b5c5a0940f167c3ced0f7ef2e3f57082ca3ff096ef30e86e26c1c159",
+    "bytes": 161000,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+    "sha256": "da64b75f4284f53e7b5c71fa190a35b8bf3494fe19f1804c81c3a53340bca570",
+    "bytes": 169840,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+    "sha256": "b11f1048745e715a55c9d837b3f10226ca3d78867b7db7251ddad8f98dcf0f38",
+    "bytes": 170004,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+    "sha256": "77cd233a2af8dc6b1022faea3bb3b01f3c75af68bcf530cb6aeb15982ff3dbb7",
+    "bytes": 160380,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf",
+    "sha256": "444f85bf1c4b0e1ce1ca624f6be54bcd832207714ccaf4ea99ee531341683bdf",
+    "bytes": 68084,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+    "sha256": "3762f6cef95d6039489ad5ba5787d4c30f17a1ad01e9ac3c816ed69692722a68",
+    "bytes": 70004,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSans-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSans-Italic.ttf",
+    "sha256": "78e85858e371b2cb4e18f617c10f0f937c0e12a0887ffee98555b24ed305b3a7",
+    "bytes": 69900,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSans-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSans-OFL.txt",
+    "sha256": "bf4dc6d13a8cccd4807133c77a1ee9619a16b92cb23322258725ab6731c2f6e5",
+    "bytes": 4403,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf",
+    "sha256": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87",
+    "bytes": 68028,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSerif-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSerif-Italic.ttf",
+    "sha256": "9c86e4d5a47b50224a2463a9eca8535835257c8e85c470c2c6b454b1af6f046e",
+    "bytes": 70868,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/InstrumentSerif-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/InstrumentSerif-Regular.ttf",
+    "sha256": "56ac3be03ac3ba283196b3e77850ab2ffcf56cfb6fd3212c5620109a972f8c99",
+    "bytes": 69312,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Italiana-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Italiana-OFL.txt",
+    "sha256": "8373b11312ace78c4cec2e8f9f6aa9f2330601107dac7bcf899c6f2dbd40c5a5",
+    "bytes": 4394,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Italiana-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Italiana-Regular.ttf",
+    "sha256": "15c4dd6ab8cf4a29ba8826f65edcbe2f6c266c557d34d081f25072dfd5605fd2",
+    "bytes": 27184,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf",
+    "sha256": "a2349098b9e45419e7bf0e2958d6c4937a049dded37387b08be725be4c7615f3",
+    "bytes": 114828,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/JetBrainsMono-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/JetBrainsMono-OFL.txt",
+    "sha256": "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697",
+    "bytes": 4399,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf",
+    "sha256": "b6b1ff4ddefe36d7f2a6174e1d001cab374e594519ee9049af028d577b64c5f5",
+    "bytes": 114904,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Jura-Light.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Jura-Light.ttf",
+    "sha256": "c891a381df056b2c4dfe85841e911bf45da0890fa21a7b2692cbe5ea1f505e1e",
+    "bytes": 154308,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Jura-Medium.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Jura-Medium.ttf",
+    "sha256": "c72965cb732a92872643819fd1734128238583cc36b116313859137a51d3368a",
+    "bytes": 154488,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Jura-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Jura-OFL.txt",
+    "sha256": "eaf9bdb675f6d87e5feb88199ab3ea581d3bd2082f426e384fa9c394576d7260",
+    "bytes": 4380,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/LibreBaskerville-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/LibreBaskerville-OFL.txt",
+    "sha256": "55959eef5b0c3b2e3c1c7631b8ff0f9447d75de20f29cfa7db5bcfb026763343",
+    "bytes": 4449,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/LibreBaskerville-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/LibreBaskerville-Regular.ttf",
+    "sha256": "2101302538d9e88adb679031c04623e4578b5745e89566284fd2c508d79acae0",
+    "bytes": 147584,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Lora-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Lora-Bold.ttf",
+    "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+    "bytes": 133828,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Lora-BoldItalic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Lora-BoldItalic.ttf",
+    "sha256": "152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081",
+    "bytes": 140332,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Lora-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Lora-Italic.ttf",
+    "sha256": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+    "bytes": 139328,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Lora-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Lora-OFL.txt",
+    "sha256": "62e37a82d3f1ef2a70712885fa8b3144b65fd144d8e748d6196b690a354d792c",
+    "bytes": 4423,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Lora-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Lora-Regular.ttf",
+    "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+    "bytes": 133888,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/NationalPark-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/NationalPark-Bold.ttf",
+    "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53",
+    "bytes": 79208,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/NationalPark-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/NationalPark-OFL.txt",
+    "sha256": "81c6c71d83b5b45d7344f96df12bb4a2477a5b092a9144757ee1d0f50f855175",
+    "bytes": 4399,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/NationalPark-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/NationalPark-Regular.ttf",
+    "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58",
+    "bytes": 76424,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+    "sha256": "7c2a6970584ddad04919816163746f83b378078015899b18468b40f05e9ce128",
+    "bytes": 4363,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+    "sha256": "d866f985896d3280f4fce72db7e17302c24a0c1fdb0699b6b5ed3af14f944d57",
+    "bytes": 32020,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Outfit-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Outfit-Bold.ttf",
+    "sha256": "6654b93d21301ec61887d3cedd6c11d9df1b1dfb63f9cf45ac7995f6e2235ab1",
+    "bytes": 55392,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Outfit-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Outfit-OFL.txt",
+    "sha256": "1945b62cd76da9a3051a1660dde72afaa64ffc2666d30e7a78356d651653ba2f",
+    "bytes": 4389,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Outfit-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Outfit-Regular.ttf",
+    "sha256": "f24945365147c9e783e91d8649959b59be6b00c9ee4ecd2f6b33afbb2dd871fe",
+    "bytes": 54912,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/PixelifySans-Medium.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/PixelifySans-Medium.ttf",
+    "sha256": "38397504f71c122b03d234ea6f55118e3d5bdbddffd82bedddbd7755d3b3be82",
+    "bytes": 51072,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/PixelifySans-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/PixelifySans-OFL.txt",
+    "sha256": "7f54d1d9f1ae1ba9f2722f978145f90324fea34ca3c2304b3a29cfa96ac6037e",
+    "bytes": 4395,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt",
+    "sha256": "2eaf541f7eb8b512e4c757a5212060abf5b6edfef230e9d7640bf736b315c33a",
+    "bytes": 4366,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/PoiretOne-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/PoiretOne-Regular.ttf",
+    "sha256": "9cf265b139648b36b6c0afdfeb0bf27f7e66db9a16094bc40f644d8da05bc318",
+    "bytes": 45244,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/RedHatMono-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/RedHatMono-Bold.ttf",
+    "sha256": "7ef48353f4be5ddb90f000f6fad48f2b62b3e8c27d9818d8d45ff46c201065e0",
+    "bytes": 34420,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/RedHatMono-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/RedHatMono-OFL.txt",
+    "sha256": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8",
+    "bytes": 4394,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/RedHatMono-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/RedHatMono-Regular.ttf",
+    "sha256": "452fe826871b37539f5212b20c87cf30f82f58dd2741f1c96edd1dcbdc0db6b4",
+    "bytes": 34488,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Silkscreen-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Silkscreen-OFL.txt",
+    "sha256": "6b849745119bbe85ec01fd080c9cd50234da9f52ac6e48b55d1a424a0c4d7ca9",
+    "bytes": 4394,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Silkscreen-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Silkscreen-Regular.ttf",
+    "sha256": "49567408600809e25147e9225ac4f37f410e2df45a750696c45027531fb65f1b",
+    "bytes": 31960,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/SmoochSans-Medium.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/SmoochSans-Medium.ttf",
+    "sha256": "dd76e6e77cce82f827a8654cd906e9ce58f3aaf78adda63c4a7f655b8ecb41f0",
+    "bytes": 59704,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/SmoochSans-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/SmoochSans-OFL.txt",
+    "sha256": "74c9c4eb88e891483e1b7bc54780b452cbf4f4df66d4e71881d7569aa2130749",
+    "bytes": 4396,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Tektur-Medium.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Tektur-Medium.ttf",
+    "sha256": "52bbe8c9b057b3d2da4eeace31a524b1ea26a1375ae34319cf6900ccc57a4c82",
+    "bytes": 76248,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Tektur-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Tektur-OFL.txt",
+    "sha256": "3f1466cb5438f31782eeb6e895f3a655bc4d090e24263e331f555357d1cb734e",
+    "bytes": 4385,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/Tektur-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/Tektur-Regular.ttf",
+    "sha256": "162e1b36c4718c5b051b36c971ad7e50d341944f35618f480422ebbe72988f98",
+    "bytes": 75604,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/WorkSans-Bold.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/WorkSans-Bold.ttf",
+    "sha256": "240d125fc9f8561363dc1ea3f513501253bd70942f41468f48f0b0cafb0c82e2",
+    "bytes": 191304,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/WorkSans-BoldItalic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/WorkSans-BoldItalic.ttf",
+    "sha256": "a5b2cad813df0aaa7d16621f2e93b5117c25e9bc788bc9a3ad218e9d6348ce34",
+    "bytes": 175772,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/WorkSans-Italic.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/WorkSans-Italic.ttf",
+    "sha256": "6b7f7002e0b0c8b261fe878658ef5551e3e59d9f6b609b04efb90dde1e2c1ada",
+    "bytes": 174280,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/WorkSans-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/WorkSans-OFL.txt",
+    "sha256": "ace8c22a3326318b54e67c3691857929634205533f454a70ef5a3473ddb2e2ba",
+    "bytes": 4397,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/WorkSans-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/WorkSans-Regular.ttf",
+    "sha256": "e67985a843df0d3cdee51a3d0f329eb1774a344ad9ff0c9ab923751f1577e2a4",
+    "bytes": 188916,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/YoungSerif-OFL.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/YoungSerif-OFL.txt",
+    "sha256": "cdcb8039606b40a027a6d24586ec62d5fe29c701343d82a048c829cb28a3dd28",
+    "bytes": 4398,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/canvas-design/canvas-fonts/YoungSerif-Regular.ttf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/canvas-fonts/YoungSerif-Regular.ttf",
+    "sha256": "f8dc08f77abad753a00670af70756a8ace938e5c3f0b770f4f4c2071c4bd8fc6",
+    "bytes": 105136,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/LICENSE.txt",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/LICENSE.txt",
+    "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+    "bytes": 11345,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/SKILL.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/SKILL.md",
+    "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+    "bytes": 3124,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/theme-showcase.pdf",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/theme-showcase.pdf",
+    "sha256": "3e126eca9fe99088051f7cb984c97cedb31c7d9e09ce0ba5d61bd01e70a0d253",
+    "bytes": 124310,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/arctic-frost.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/arctic-frost.md",
+    "sha256": "868a75a8fb5b2a61d0f0ab87c437fe632d3cbab6371c418f06aa2816ac109ae0",
+    "bytes": 544,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/botanical-garden.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/botanical-garden.md",
+    "sha256": "222cb8e7496abc9b75b29453c809fb9839e7e4b01fa45deecdd896b38d087765",
+    "bytes": 519,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/desert-rose.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/desert-rose.md",
+    "sha256": "bd065b8629be3b64655183927e248e3d892a27b8d184b009cfba89c96102744f",
+    "bytes": 496,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/forest-canopy.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/forest-canopy.md",
+    "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
+    "bytes": 506,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/golden-hour.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/golden-hour.md",
+    "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139",
+    "bytes": 528,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/midnight-galaxy.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/midnight-galaxy.md",
+    "sha256": "0e134c4c0324df41e34ac314269aa6829cd378cf3c304b31858d0cd158d2f944",
+    "bytes": 513,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/modern-minimalist.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/modern-minimalist.md",
+    "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614",
+    "bytes": 549,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/ocean-depths.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/ocean-depths.md",
+    "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2",
+    "bytes": 555,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/sunset-boulevard.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/sunset-boulevard.md",
+    "sha256": "658af11ab04be4923692571081ffb42a428141ae537703117b9236d9f8ee22a3",
+    "bytes": 558,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/anthropics--skills/theme-factory/themes/tech-innovation.md",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/themes/tech-innovation.md",
+    "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a",
+    "bytes": 547,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/README.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/README.md",
+    "sha256": "6faf4b01162000dcecd4cea1fd09af7013542fe9bacb5b35044d403e097784a9",
+    "bytes": 3375,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/REFERENCE.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/REFERENCE.md",
+    "sha256": "fc93e7421177bbf869cce892bc60a6c83a4517d974bc3bf65c4e2c1e58a6ccf6",
+    "bytes": 108261,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/SKILL.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+    "sha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
+    "bytes": 7254,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/metadata.json",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/metadata.json",
+    "sha256": "c4e18bac3290fbe1b471a605867d4df68b03144ea26b8befdbe8f9d8fd124354",
+    "bytes": 921,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/_sections.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/_sections.md",
+    "sha256": "01c59969e4e867f0708c8f8ef9c6d87fab9a07d0586244f429ff84013db8a115",
+    "bytes": 1554,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/_template.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/_template.md",
+    "sha256": "99df2a3ea088c6c22de2484ddc7e964d0e9923846f44c63380343ecc64455442",
+    "bytes": 631,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/advanced-effect-event-deps.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/advanced-effect-event-deps.md",
+    "sha256": "55ed8f9f27a1bff803d6fa55828176207714b02123cbb97ddb8a90d88024a723",
+    "bytes": 1802,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/advanced-event-handler-refs.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/advanced-event-handler-refs.md",
+    "sha256": "a3097edeecfb2ff6851cd66ed8cdf0617c3c88180504bee824aa6e75a215bbbc",
+    "bytes": 1483,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/advanced-init-once.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/advanced-init-once.md",
+    "sha256": "3e4dc22173eb0e2b6dcf583e3babd862b8696328f8f59aee7c4d746c5bc05f6c",
+    "bytes": 958,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/advanced-use-latest.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/advanced-use-latest.md",
+    "sha256": "8a3f64dfe5a77d1564248faf17fe662ae75b55d497a243cb30b38eb07ccbbf9a",
+    "bytes": 1072,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-api-routes.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-api-routes.md",
+    "sha256": "523338540d73427dc14c0cbb19f2741ebccdf8b105a7b2c1b33d2905cf237a42",
+    "bytes": 1125,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-cheap-condition-before-await.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-cheap-condition-before-await.md",
+    "sha256": "03107c1f70a293cd58a8abc5474c5548e20ea4efdf01b6d45aae7ad0ac1cb32c",
+    "bytes": 1220,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-defer-await.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-defer-await.md",
+    "sha256": "f3c142d090615abdcc99d31c123be37b31f0f1ed8d9ec9f7789a3bc6883ae0fb",
+    "bytes": 2208,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-dependencies.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-dependencies.md",
+    "sha256": "16ef469f877e30c6b8e1e1b4bc3e527312fa3c6318cb785a4eca186ea236131a",
+    "bytes": 1293,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-parallel.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-parallel.md",
+    "sha256": "6d2f841896279e976dfcdc1ac89e70771ac188baadfd43c096b5706cb838b961",
+    "bytes": 654,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/async-suspense-boundaries.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/async-suspense-boundaries.md",
+    "sha256": "de05fedac2eb7ae563b887b5a424464ec3dfaf84e5b7797467ebe2a796ac8afc",
+    "bytes": 2510,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-analyzable-paths.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-analyzable-paths.md",
+    "sha256": "62090b5c815fd71bf1133dce754f51abc16a9456d0ccd025fd627de27726e92a",
+    "bytes": 2382,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-barrel-imports.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-barrel-imports.md",
+    "sha256": "e648f6d54525f07a691357040ca5bff6ea3424788a91ff63812adb29622a671b",
+    "bytes": 2795,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-conditional.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-conditional.md",
+    "sha256": "09c8259c3efb04fc0abb8e412ccbda217c222ae8118516283e571c995fe3a7d4",
+    "bytes": 949,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-defer-third-party.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-defer-third-party.md",
+    "sha256": "3719fb47b191e8db4fe22686ec88448ad5af9e6838585425abbe103d0b642e37",
+    "bytes": 920,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-dynamic-imports.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-dynamic-imports.md",
+    "sha256": "401817a7369f315fc5a68a1095742ff7d53d0461906880dc9d64a41495ee1986",
+    "bytes": 791,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/bundle-preload.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/bundle-preload.md",
+    "sha256": "d1f7cc28da7cd5ab249acd287edc5b761afcfb194e9cb62cd44c5f3543db2de2",
+    "bytes": 1149,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/client-event-listeners.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/client-event-listeners.md",
+    "sha256": "242a873349febc1ce685e85617994784dbab92c2eaa68aed7fed5a83e7680e93",
+    "bytes": 1969,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/client-localstorage-schema.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/client-localstorage-schema.md",
+    "sha256": "0fb7cdf9dc93fdf22f87e3669f953fb9d4ac9b0be42eec4a29fe9a2560610b88",
+    "bytes": 1950,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/client-passive-event-listeners.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/client-passive-event-listeners.md",
+    "sha256": "1f35016f9053de69e884ee9be00654e37979c2ca85f5e57764dc2626ff7acb4b",
+    "bytes": 1644,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/client-swr-dedup.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/client-swr-dedup.md",
+    "sha256": "644652c39c6cc00de8d1c77a7273612e868dc3f7edda30764164c12ec0f764a3",
+    "bytes": 1159,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-batch-dom-css.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-batch-dom-css.md",
+    "sha256": "480b891b9eaf96e929dc1e964274a4828e3a78009b7d00ccd965a0d425215959",
+    "bytes": 3266,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-cache-function-results.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-cache-function-results.md",
+    "sha256": "3daaa11d24f4295cb6be8bc6f407f2ce83cc7b5bd1f0e68891ea8ab835721dc7",
+    "bytes": 1949,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-cache-property-access.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-cache-property-access.md",
+    "sha256": "73e47431e74878a927061bf0ddc7cd91a7556cb35d2573f3421e82300d9ae311",
+    "bytes": 532,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-cache-storage.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-cache-storage.md",
+    "sha256": "11b826b0433898c1ece2d3547010d8e77db9fb240185748c45db91493de9b6cc",
+    "bytes": 1651,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-combine-iterations.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-combine-iterations.md",
+    "sha256": "71add08aeeb43091d4ff4c0b2842cce8b4bdef8ad3e732cc034bb5a84827e746",
+    "bytes": 753,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-early-exit.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-early-exit.md",
+    "sha256": "925ce5ce87f3347186ca62212f29cc6baa2b8c85a96d2720ad07c3d0abf781c0",
+    "bytes": 1133,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-flatmap-filter.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-flatmap-filter.md",
+    "sha256": "9e5b166a41914d975bef7635467f8fb32cd98b5c3126c0bc6f163490812fb5f0",
+    "bytes": 1411,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-hoist-regexp.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-hoist-regexp.md",
+    "sha256": "f9e9aef2f7c2307dd7310f283df85dcada45fc43e9bb941b0c3aa414dec21ec4",
+    "bytes": 1028,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-index-maps.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-index-maps.md",
+    "sha256": "5df1bdc2cfabb2c98abd55d26762e5c18189535c2e686184f426082e62920391",
+    "bytes": 837,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-length-check-first.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-length-check-first.md",
+    "sha256": "8b54a311c826b299272f29187fc58bc55772a04c4a72eeb29456ee96dc9fc624",
+    "bytes": 1747,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-min-max-loop.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-min-max-loop.md",
+    "sha256": "87dfb67e2f39df6ad8bcfb5b78c5fb364d3c07554ad188a202408d99f3763421",
+    "bytes": 2290,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-request-idle-callback.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-request-idle-callback.md",
+    "sha256": "ee08f83905b4011abbc33d594033157d77561b5bbd9b36b04f0f409581ffec32",
+    "bytes": 2647,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-set-map-lookups.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-set-map-lookups.md",
+    "sha256": "a7fd781a6ba9ad49065961b6f9a90ef486bf6b648390e1a08704025f98e1642b",
+    "bytes": 532,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/js-tosorted-immutable.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/js-tosorted-immutable.md",
+    "sha256": "d0a5e1b0fec48a0a81397957e2f068e224329f7c42cb5feeed8aae6fa64025e8",
+    "bytes": 1782,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-activity.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-activity.md",
+    "sha256": "1e5e7eaf3555e61d6a2e900089c676527d26259501db5594f59544b6c664f85a",
+    "bytes": 564,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-animate-svg-wrapper.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-animate-svg-wrapper.md",
+    "sha256": "9c6ae0ca7a51434e803887c64cded760956579a1452ccb80a461a03f9c937c77",
+    "bytes": 1185,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-conditional-render.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-conditional-render.md",
+    "sha256": "2ec2fa23c4148285144687050c52369adba3da2fbe3d486f8d3e0aad8f06f2bc",
+    "bytes": 980,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-content-visibility.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-content-visibility.md",
+    "sha256": "64eee6d5b916fe74df33363994b27fc7f71bea3bcedc7ee04bda23107ca3e6e4",
+    "bytes": 815,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-hoist-jsx.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-hoist-jsx.md",
+    "sha256": "93b229560fae92005ed9a2a829064607b39b2e984e92d221d05b2d41df2b7c0e",
+    "bytes": 1039,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-hydration-no-flicker.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-hydration-no-flicker.md",
+    "sha256": "dc7ab358c67c177bca6e6f360fbc935ebe4efa928c0ba3ebd3f9f3d9e2000ca3",
+    "bytes": 2308,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-hydration-suppress-warning.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-hydration-suppress-warning.md",
+    "sha256": "915bacb934e2927d84b37a3f3d225a47b309ac8f9e494ed2bcb66ce07c5676a2",
+    "bytes": 872,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-resource-hints.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-resource-hints.md",
+    "sha256": "351b1095d641717b930f1b2253282b7120af3023bc74e06c17675168d4286864",
+    "bytes": 2549,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-script-defer-async.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-script-defer-async.md",
+    "sha256": "4cea07b7875ba7fc2c7465ff23b63a2bb334f90aaf2d9293d38d67b05fdb32ab",
+    "bytes": 1868,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-svg-precision.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-svg-precision.md",
+    "sha256": "ed468533f6e95f622859c884b122cf21f9f593ed6bb3d500a54de4b9f9bcb9fb",
+    "bytes": 588,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rendering-usetransition-loading.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-usetransition-loading.md",
+    "sha256": "3a1249c3f13026b6f54ab5712c388df219d6af01b12aa542749acd99a46f4bc1",
+    "bytes": 2074,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-defer-reads.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-defer-reads.md",
+    "sha256": "234050a77faf50cb306be10a9e15bd4421134ab5907e75f13e6d78e2bd262dc9",
+    "bytes": 973,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-dependencies.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-dependencies.md",
+    "sha256": "17eb5830956fb56486fd3cfc7431f5849d39751730c05ad9e77dd4f0c27169c5",
+    "bytes": 824,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-derived-state-no-effect.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-derived-state-no-effect.md",
+    "sha256": "cb11ec76f50aa7b6847269f02d79b120c889a30d9ecd2c1d578f75144419c77a",
+    "bytes": 1201,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-derived-state.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-derived-state.md",
+    "sha256": "1c326bb67b01fb084eb00c8911b0a7cff54681c2315b629f88e49b64eaa6481d",
+    "bytes": 728,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-functional-setstate.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-functional-setstate.md",
+    "sha256": "5e68df6b2ae8058e67f476ff1ac67bde159f5a9d18df439e46eabcdeb7b52e58",
+    "bytes": 2968,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-lazy-state-init.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-lazy-state-init.md",
+    "sha256": "4ae844740f266fc8cbf050701230286624a2440ec5be67b9a63d9edc3c580573",
+    "bytes": 2016,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-memo-with-default-value.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-memo-with-default-value.md",
+    "sha256": "81c47476564ad8a79fc68fc442734255ca7d6829424359464503fda0a9f9a0dd",
+    "bytes": 1173,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-memo.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-memo.md",
+    "sha256": "1f258990c2f27ff6256b3cc5c43300631bb3f0d81f749aed08d07fcdcc131dd1",
+    "bytes": 1148,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-move-effect-to-event.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-move-effect-to-event.md",
+    "sha256": "abc2cbf167bee056743023351e96806a411d3398da8802093620aecf0721f029",
+    "bytes": 1268,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-no-inline-components.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-no-inline-components.md",
+    "sha256": "1cc32907a770272524ba682eef9e7efdd8ad4533b6f89b718a1fcd7d1d0eb6a3",
+    "bytes": 2135,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-simple-expression-in-memo.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-simple-expression-in-memo.md",
+    "sha256": "5bdcf2d1558ba5204e643c887b7b4060f89630969425651eb68e96427d97f800",
+    "bytes": 1018,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-split-combined-hooks.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-split-combined-hooks.md",
+    "sha256": "6f45d703343484ef9acef9388397f3642966ae6a5a258899a0cf1f9977cfbf6c",
+    "bytes": 1844,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-transitions.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-transitions.md",
+    "sha256": "60f4033909a62df5e5b8c601494f9e50a562e2f8c1c2d81eac24f38142265f1c",
+    "bytes": 1055,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-use-deferred-value.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-use-deferred-value.md",
+    "sha256": "8c3579576a61a949884167745dcfaf1d5426ba305cc61fd0a79602d70fda4909",
+    "bytes": 1846,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/rerender-use-ref-transient-values.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rerender-use-ref-transient-values.md",
+    "sha256": "f1a649af9d1d0b5c762f6c9c4c1c70c90d7df82aa10296ee87aadb78c1b76c54",
+    "bytes": 1742,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-after-nonblocking.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-after-nonblocking.md",
+    "sha256": "d0b8d24a3db9f0f65f9e2bddbf230b0e03a5f60e1229d93a4a18f5e7a991c7c2",
+    "bytes": 2012,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-auth-actions.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-auth-actions.md",
+    "sha256": "a2ca8aa102839251c7971ec784560fab943c20b36fe6f80365d4110c13260c23",
+    "bytes": 2649,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-cache-lru.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-cache-lru.md",
+    "sha256": "1924b64561841923b88a657085097a0aeba3e0ba2d5470b9f5c15cc10d6ae70f",
+    "bytes": 1353,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-cache-react.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-cache-react.md",
+    "sha256": "fddeea6c870bb3da4134b61d54b7d09b83d2603f929b7547cd3dc1dc269edd5c",
+    "bytes": 2228,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-dedup-props.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-dedup-props.md",
+    "sha256": "c2747424cdac46be62f835f245a0aa887b0090b416d28e2ac8676702645eeb37",
+    "bytes": 2060,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-hoist-static-io.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-hoist-static-io.md",
+    "sha256": "5abea4dd882b13661bd5f7dfb93f9e547d5f08176c61c448ade91b210ed5d49f",
+    "bytes": 4423,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-no-shared-module-state.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-no-shared-module-state.md",
+    "sha256": "4d869bf1cd2f1632e5ca4c0e64b1cf0e71c5f5a0f940bc8a22174d205e735ed7",
+    "bytes": 1766,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-parallel-fetching.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-parallel-fetching.md",
+    "sha256": "569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472",
+    "bytes": 1554,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-parallel-nested-fetching.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-parallel-nested-fetching.md",
+    "sha256": "ad5d9656984d4a959997a2367bf59cc6632297b4634a1dd13a087939d83f30b3",
+    "bytes": 992,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/react-best-practices/rules/server-serialization.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/server-serialization.md",
+    "sha256": "f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f",
+    "bytes": 996,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/README.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/README.md",
+    "sha256": "d00dda237bae3180d6c92c8f98c50ed5b2b36e0ff7fadcafe1f1724a0ab07f59",
+    "bytes": 2143,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/REFERENCE.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/REFERENCE.md",
+    "sha256": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
+    "bytes": 22627,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/SKILL.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md",
+    "sha256": "bb3fd3c7778f65e40abcdb4eebac909ea563e72ad30dd7fa28e655c45d64113b",
+    "bytes": 2889,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/metadata.json",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/metadata.json",
+    "sha256": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05",
+    "bytes": 530,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/_sections.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/_sections.md",
+    "sha256": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
+    "bytes": 829,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/_template.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/_template.md",
+    "sha256": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
+    "bytes": 329,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/architecture-avoid-boolean-props.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/architecture-avoid-boolean-props.md",
+    "sha256": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5",
+    "bytes": 2267,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/architecture-compound-components.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/architecture-compound-components.md",
+    "sha256": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457",
+    "bytes": 2600,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/patterns-children-over-render-props.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/patterns-children-over-render-props.md",
+    "sha256": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad",
+    "bytes": 1886,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/patterns-explicit-variants.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/patterns-explicit-variants.md",
+    "sha256": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e",
+    "bytes": 2395,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/react19-no-forwardref.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/react19-no-forwardref.md",
+    "sha256": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227",
+    "bytes": 953,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/state-context-interface.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/state-context-interface.md",
+    "sha256": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3",
+    "bytes": 4974,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/state-decouple-implementation.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/state-decouple-implementation.md",
+    "sha256": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3",
+    "bytes": 2699,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/composition-patterns/rules/state-lift-state.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/rules/state-lift-state.md",
+    "sha256": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b",
+    "bytes": 3224,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/web-design-guidelines/SKILL.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md",
+    "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+    "bytes": 2077,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/vercel-labs--agent-skills/web-design-guidelines/references/command.md",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/references/command.md",
+    "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+    "bytes": 8055,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/LICENSE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/LICENSE.txt",
+    "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+    "bytes": 11552,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/NOTICE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/NOTICE.txt",
+    "sha256": "417d5d3372914ecfd9fe102ac1d7dc2119253209f9718d6c222f616876c1904b",
+    "bytes": 403,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/SKILL.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/SKILL.md",
+    "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8",
+    "bytes": 3771,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/agents/openai.yaml",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/agents/openai.yaml",
+    "sha256": "ddda43720fc566fffa45264be8f17f7745a3cee28d5245d41d3b963bc9967230",
+    "bytes": 313,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/assets/playwright-small.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/assets/playwright-small.svg",
+    "sha256": "f1d213c0f76735d8272c3d3e9fbf71fe7b894e2d1588907044c780f2c33a9732",
+    "bytes": 828,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/assets/playwright.png",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/assets/playwright.png",
+    "sha256": "521669f088c838196c6c852ccc9abdd7234d8f37fc9a8a7a9af7db2d50193381",
+    "bytes": 1730,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/references/cli.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/references/cli.md",
+    "sha256": "7c069a8206ba20b9ddbdc42436b04de30bb3aa4a825ba98680757ee62e954900",
+    "bytes": 1863,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/references/workflows.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/references/workflows.md",
+    "sha256": "a2b5835a00ebee3906c146adf7f764f7718ea3f89a8702d86eaa135dfe0fc8c2",
+    "bytes": 1864,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright/scripts/playwright_cli.sh",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/scripts/playwright_cli.sh",
+    "sha256": "aa3fdff5d0e4556177f4dfd5f04117e772aa54f94b6a2e34b6c0edf629c6b9b5",
+    "bytes": 526,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/LICENSE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/LICENSE.txt",
+    "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+    "bytes": 11552,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/NOTICE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/NOTICE.txt",
+    "sha256": "7fe676d2e5359fb6aa0bdf5b0881b26e14c272dd36b04408366d4b0e26738322",
+    "bytes": 478,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/SKILL.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md",
+    "sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1",
+    "bytes": 31711,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/agents/openai.yaml",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/agents/openai.yaml",
+    "sha256": "7342e0a2c2cb8f3e20982317467f58b06c8bf71ba308ed8fcc1cda4a6e9397d8",
+    "bytes": 345,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/assets/playwright-small.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/assets/playwright-small.svg",
+    "sha256": "0744d0d4cc1433e2130c3522196e1571222d502f1461f39274f680520e728588",
+    "bytes": 843,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/playwright-interactive/assets/playwright.png",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/assets/playwright.png",
+    "sha256": "29b51cdeeb4e541565d1d419e5150e11913af50f72ebb4d27cfcc8813185ffd6",
+    "bytes": 1785,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/LICENSE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/LICENSE.txt",
+    "sha256": "36bdad8e8a43a282ba3a5af4ac022d8b117c5826b8b473fe6a32622e83856ae3",
+    "bytes": 440,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/SKILL.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/SKILL.md",
+    "sha256": "5b11f7c8d0ce4c047b401323e7b8fe6559bd3162a3397bf5248634a5444609d5",
+    "bytes": 3170,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/agents/openai.yaml",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/agents/openai.yaml",
+    "sha256": "4c8e2a0c51d8697e2c49ef96645287052c6c075c3a1b0ba30c278059c59a6a9f",
+    "bytes": 457,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/assets/figma-small.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/assets/figma-small.svg",
+    "sha256": "c933768c03dff033b55d8e3cdabd0ba63efa9d68bd0db346a454b4b7286a2564",
+    "bytes": 810,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/assets/figma.png",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/assets/figma.png",
+    "sha256": "4d16e1b19ae7bdac7d601d0b3bf3c0ea4a018a8cb0e38d19e5b00971968ecada",
+    "bytes": 1612,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/assets/icon.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/assets/icon.svg",
+    "sha256": "8936c5dcd619c41f5a27f7c08e8c50b22e428069c36217e4aa872099d6cc2cf7",
+    "bytes": 964,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/references/figma-mcp-config.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/references/figma-mcp-config.md",
+    "sha256": "3b8bbd016e7cecfe01d096791582da8c9669c18675ec3f201d0d4088051711a9",
+    "bytes": 2471,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma/references/figma-tools-and-prompts.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/references/figma-tools-and-prompts.md",
+    "sha256": "428add063f235ffe27fb4b8d092558794f25f7ad69893d5a88621d8174e9c8d6",
+    "bytes": 2796,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/LICENSE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/LICENSE.txt",
+    "sha256": "36bdad8e8a43a282ba3a5af4ac022d8b117c5826b8b473fe6a32622e83856ae3",
+    "bytes": 440,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/SKILL.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/SKILL.md",
+    "sha256": "63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad",
+    "bytes": 11621,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/agents/openai.yaml",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/agents/openai.yaml",
+    "sha256": "7765be0bb06c64610b4eae3bd2898d77aa2b03b799eb86c2f126103120080fea",
+    "bytes": 519,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/assets/figma-small.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/assets/figma-small.svg",
+    "sha256": "6a38267efbd872bbc215d0227a395eb0b0093bc6441c44a39a43f3210549e5e9",
+    "bytes": 818,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/assets/figma.png",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/assets/figma.png",
+    "sha256": "4d16e1b19ae7bdac7d601d0b3bf3c0ea4a018a8cb0e38d19e5b00971968ecada",
+    "bytes": 1612,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/figma-implement-design/assets/icon.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/assets/icon.svg",
+    "sha256": "8936c5dcd619c41f5a27f7c08e8c50b22e428069c36217e4aa872099d6cc2cf7",
+    "bytes": 964,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/LICENSE.txt",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/LICENSE.txt",
+    "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+    "bytes": 10776,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/SKILL.md",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/SKILL.md",
+    "sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5",
+    "bytes": 7754,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/agents/openai.yaml",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/agents/openai.yaml",
+    "sha256": "f29638eb930e27d44846474620b0d817b4b77fb5d09caf27db269463ae45cfa8",
+    "bytes": 273,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/assets/screenshot-small.svg",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/assets/screenshot-small.svg",
+    "sha256": "b0ff24097dfcd889504fab312a0e20d1d79dde0745268647a8cc2471b4baf794",
+    "bytes": 1019,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/assets/screenshot.png",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/assets/screenshot.png",
+    "sha256": "4ff96a476f2a2ac4ca7b626f9d4b78a7aa8cce0219e0688c5f15355513b61b5b",
+    "bytes": 860,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/ensure_macos_permissions.sh",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/ensure_macos_permissions.sh",
+    "sha256": "9aa750f1e9592519d6c18b966fd65c1d4108c25bd3471ce625dfafd784856d7f",
+    "bytes": 1702,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/macos_display_info.swift",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/macos_display_info.swift",
+    "sha256": "0969cfef9c9890c82cae5ad75a6cd40fd56d33b28f27347642ef5e837f18b042",
+    "bytes": 482,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/macos_permissions.swift",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/macos_permissions.swift",
+    "sha256": "cf110651350e50d600268f0a1a892ac8d662505474b4455cdfde2ac5b5f4aca6",
+    "bytes": 929,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/macos_window_info.swift",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/macos_window_info.swift",
+    "sha256": "c7faff7913d6072284b7ef1e5d26c524ab861ad32afc0c066f24ba95ae3f3597",
+    "bytes": 3595,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/take_screenshot.ps1",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/take_screenshot.ps1",
+    "sha256": "a31a2242e41fd1c5471651afbcced660f98fbc884f11e531218348f700a3f826",
+    "bytes": 4947,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "path": "skills-candidatas/openai--skills/screenshot/scripts/take_screenshot.py",
+    "source": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/scripts/take_screenshot.py",
+    "sha256": "56eeabe2dac5d23915b9a0fb57a07431fad2d310c5444f60f71f09299899232b",
+    "bytes": 19659,
+    "license": "Ver licencia de origen preservada; revisar antes de redistribuir",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  }
+]
