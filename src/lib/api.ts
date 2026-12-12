@@ -27,6 +27,7 @@ export interface Workspace {
     maxPhotosPerMember?: number;
     showDates?: boolean;
     showLocations?: boolean;
+    showAuthors?: boolean;
     orientation?: "vertical" | "horizontal" | "square";
     maxDurationSeconds?: number;
     music?: "auto" | "off";
@@ -55,6 +56,7 @@ export interface Asset {
   drive_backup_error?: string | null;
   created_at: string;
   url?: string | null;
+  authorName?: string | null;
 }
 
 export interface Job {
@@ -183,6 +185,7 @@ export interface Deliverable {
     mimeType: string;
     originalName: string | null;
     contextNote?: string | null;
+    authorName?: string | null;
     url: string;
   }>;
   musicUrl?: string | null;

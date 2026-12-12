@@ -148,6 +148,7 @@ export default function App() {
   const [photoLimit, setPhotoLimit] = useState(5);
   const [showDates, setShowDates] = useState(false);
   const [showLocations, setShowLocations] = useState(false);
+  const [showAuthors, setShowAuthors] = useState(false);
   const [noteText, setNoteText] = useState("");
   const [assetNote, setAssetNote] = useState("");
   const [editingContextNote, setEditingContextNote] = useState("");
@@ -199,7 +200,11 @@ export default function App() {
   const filteredAssets = useMemo(() => {
     const query = assetSearch.trim().toLowerCase();
     if (!query) return workspaceData.assets;
-    return workspaceData.assets.filter((asset) => ((asset.original_name ?? "") + " " + (asset.context_note ?? "")).toLowerCase().includes(query));
+    return workspaceData.assets.filter((asset) =>
+      ((asset.original_name ?? "") + " " + (asset.context_note ?? "") + " " + (asset.authorName ?? ""))
+        .toLowerCase()
+        .includes(query),
+    );
   }, [workspaceData.assets, assetSearch]);
 
   useEffect(() => {
@@ -275,9 +280,22 @@ export default function App() {
   }, [session, workspaceId, isOwner]);
 
   useEffect(() => {
+    if (!session || !workspaceId || !isOwner) {
+      setMembers([]);
+      return;
+    }
+    let mounted = true;
+    void api.members(session, workspaceId)
+      .then((value) => { if (mounted) setMembers(value.members); })
+      .catch(() => undefined);
+    return () => { mounted = false; };
+  }, [session, workspaceId, isOwner]);
+
+  useEffect(() => {
     setActiveDeliverable(null);
     setWebStoryOpen(false);
     setPlanDraft(null);
+    setMembers([]);
     setCreatedInviteUrl("");
     setEditingAsset(null);
     setCameraOpen(false);
@@ -400,6 +418,7 @@ export default function App() {
       mode,
       showDates,
       showLocations,
+      showAuthors,
       ...(mode === "live" ? {
         eventStartsAt: new Date(eventStartsAt).toISOString(),
         eventEndsAt: new Date(eventEndsAt).toISOString(),
@@ -792,7 +811,7 @@ export default function App() {
           <p>En un evento en vivo solo se pueden tomar fotos al momento desde la cámara (sin galería), dentro de este horario.</p>
         </div>}
         <Field label="Tono narrativo"><select value={workspaceTone} onChange={(event) => setWorkspaceTone(event.target.value as Workspace["tone"])}>{toneOptions.map((tone) => <option key={tone.value} value={tone.value}>{tone.label}</option>)}</select></Field>
-        <div className="functional-privacy"><p>Privacidad de la historia final</p><label><input type="checkbox" checked={showDates} onChange={(event) => setShowDates(event.target.checked)} /> Mostrar fechas exactas</label><label><input type="checkbox" checked={showLocations} onChange={(event) => setShowLocations(event.target.checked)} /> Mostrar ubicaciones confirmadas</label><small>Fechas y ubicaciones quedan ocultas si no activas estas opciones.</small></div>
+        <div className="functional-privacy"><p>Privacidad de la historia final</p><label><input type="checkbox" checked={showDates} onChange={(event) => setShowDates(event.target.checked)} /> Mostrar fechas exactas</label><label><input type="checkbox" checked={showLocations} onChange={(event) => setShowLocations(event.target.checked)} /> Mostrar ubicaciones confirmadas</label><label><input type="checkbox" checked={showAuthors} onChange={(event) => setShowAuthors(event.target.checked)} /> Mostrar quién tomó cada foto en los entregables finales</label><small>Fechas, ubicaciones y autores quedan ocultos por defecto si no activas estas opciones.</small></div>
       </div>
       <aside className="functional-summary"><p className="functional-kicker">RESUMEN</p><h2>{workspaceName || "Tu Memento"}</h2><dl><div><dt>Tipo</dt><dd>{mode === "live" ? "Evento en vivo" : "Carpeta abierta"}</dd></div><div><dt>Tono</dt><dd>{toneOptions.find((tone) => tone.value === workspaceTone)?.label}</dd></div><div><dt>Participantes</dt><dd>Invita después de crear</dd></div></dl><MainButton type="submit" disabled={busy || !workspaceName.trim()}>{busy ? "Creando…" : "Crear Memento"}</MainButton><small>Después podrás invitar a tu grupo y aportar recuerdos.</small></aside>
     </ValidatedForm>
@@ -855,7 +874,7 @@ export default function App() {
               <div className="live-event-body">
                 <div>
                   <h3>Captura recuerdos al instante</h3>
-                  <p>Solo fotos tomadas con tu cámara (sin galería), con autoenfoque y retoque natural asistido por IA.</p>
+                  <p>Solo fotos tomadas con tu cámara (sin galería), con autoenfoque, filtros y retoque asistido por IA. Subir fotos es opcional: el evento solo necesita 2 fotos en total.</p>
                 </div>
                 <button type="button" className="functional-button functional-button-primary live-open-camera-btn" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}>
                   <Icon name="camera" />
@@ -878,9 +897,12 @@ export default function App() {
           )}
         </div>}
         {workspaceData.assets.length > 0 && <label className="functional-search"><Icon name="images" /><input value={assetSearch} onChange={(event) => setAssetSearch(event.target.value)} aria-label="Buscar recuerdos por nombre o contexto" placeholder="Buscar recuerdos por nombre o contexto…" /></label>}
-        {filteredAssets.length === 0 ? <div className={`functional-empty-card ${isLiveWorkspace ? "is-live-empty" : ""}`}><span className={isLiveWorkspace ? "live-empty-badge" : "empty-default-icon"}><Icon name={isLiveWorkspace ? "camera" : "images"} /></span><h3>{workspaceData.assets.length ? "No encontramos recuerdos" : "Todavía no hay recuerdos"}</h3><p>{workspaceData.assets.length ? "Prueba con otra búsqueda." : canContribute && workspace.status === "collecting" ? (isLiveWorkspace ? "Abre la cámara en vivo para capturar la primera foto de este evento." : "Selecciona fotos o videos desde tu dispositivo para iniciar la historia del grupo.") : "Los recuerdos aparecerán aquí cuando alguien los aporte."}</p>{!workspaceData.assets.length && canContribute && workspace.status === "collecting" && (isLiveWorkspace ? <button type="button" className="functional-button functional-button-primary live-open-camera-btn" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}><Icon name="camera" /> Abrir cámara en vivo</button> : <AssetFilePicker busy={busy} onFiles={uploadFiles}>Elegir archivos</AssetFilePicker>)}</div> :
-          <AssetGallery assets={filteredAssets} workspaceName={workspace.name} showDates={Boolean(workspace.settings.showDates)} showLocations={Boolean(workspace.settings.showLocations)} canManage={isOwner || workspace.role === "editor"} userId={user?.id} busy={busy} onEdit={(asset) => { setEditingAsset(asset); setEditingContextNote(asset.context_note ?? ""); setEditingDate(asset.captured_at ? new Date(asset.captured_at).toISOString().slice(0, 10) : ""); setEditingLocation(asset.location ?? ""); }} onDelete={(asset) => { void confirmAction({ title: "¿Quitar este recuerdo?", message: "Se quitará del espacio. Si solo quieres dejarlo fuera del montaje, puedes excluirlo desde Revisión.", action: "Quitar recuerdo" }).then((accepted) => { if (accepted) void perform(() => workspaceData.deleteAsset(asset.id), "Recuerdo eliminado."); }); }} />}
-        {isOwner && workspace.status === "collecting" && <div className="functional-close-collection"><div><b>¿Ya están todos los aportes?</b><p>{visualMemoryCount < 2 ? `Agrega al menos 2 fotos o videos para preparar una historia y un collage (${visualMemoryCount}/2).` : "Cerrar la recolección inicia el análisis. Después podrás revisar la propuesta antes de aprobarla."}</p></div><button className="functional-button functional-button-primary" disabled={busy || visualMemoryCount < 2 || isJobActive} onClick={() => void startAnalysis()}>Cerrar aportes y analizar</button></div>}
+        {filteredAssets.length === 0 ? <>
+          <div className={`functional-empty-card ${isLiveWorkspace ? "is-live-empty" : ""}`}><span className={isLiveWorkspace ? "live-empty-badge" : "empty-default-icon"}><Icon name={isLiveWorkspace ? "camera" : "images"} /></span><h3>{workspaceData.assets.length ? "No encontramos recuerdos" : "Todavía no hay recuerdos"}</h3><p>{workspaceData.assets.length ? "Prueba con otra búsqueda." : canContribute && workspace.status === "collecting" ? (isLiveWorkspace ? "Abre la cámara en vivo para capturar la primera foto de este evento." : "Selecciona fotos o videos desde tu dispositivo para iniciar la historia del grupo.") : "Los recuerdos aparecerán aquí cuando alguien los aporte."}</p>{!workspaceData.assets.length && canContribute && workspace.status === "collecting" && (isLiveWorkspace ? <button type="button" className="functional-button functional-button-primary live-open-camera-btn" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}><Icon name="camera" /> Abrir cámara en vivo</button> : <AssetFilePicker busy={busy} onFiles={uploadFiles}>Elegir archivos</AssetFilePicker>)}</div>
+          {!workspaceData.assets.length && isOwner && !assetSearch.trim() && members.length > 1 && <AssetGallery assets={[]} workspaceName={workspace.name} showDates={Boolean(workspace.settings.showDates)} showLocations={Boolean(workspace.settings.showLocations)} canManage={isOwner || workspace.role === "editor"} userId={user?.id} currentUserName={fullName} members={members} isLive={isLiveWorkspace} maxPhotosPerMember={maxLivePhotos} busy={busy} onEdit={() => undefined} onDelete={() => undefined} />}
+        </> :
+          <AssetGallery assets={filteredAssets} workspaceName={workspace.name} showDates={Boolean(workspace.settings.showDates)} showLocations={Boolean(workspace.settings.showLocations)} canManage={isOwner || workspace.role === "editor"} userId={user?.id} currentUserName={fullName} members={isOwner && !assetSearch.trim() ? members : []} isLive={isLiveWorkspace} maxPhotosPerMember={maxLivePhotos} busy={busy} onEdit={(asset) => { setEditingAsset(asset); setEditingContextNote(asset.context_note ?? ""); setEditingDate(asset.captured_at ? new Date(asset.captured_at).toISOString().slice(0, 10) : ""); setEditingLocation(asset.location ?? ""); }} onDelete={(asset) => { void confirmAction({ title: "¿Quitar este recuerdo?", message: "Se quitará del espacio. Si solo quieres dejarlo fuera del montaje, puedes excluirlo desde Revisión.", action: "Quitar recuerdo" }).then((accepted) => { if (accepted) void perform(() => workspaceData.deleteAsset(asset.id), "Recuerdo eliminado."); }); }} />}
+        {isOwner && workspace.status === "collecting" && <div className="functional-close-collection"><div><b>¿Ya están todos los aportes?</b><p>{visualMemoryCount < 2 ? `Agrega al menos 2 fotos o videos en total en el evento (no por persona; cada participante decide si sube) (${visualMemoryCount}/2).` : "Cerrar la recolección inicia el análisis. Después podrás revisar la propuesta antes de aprobarla."}</p></div><button className="functional-button functional-button-primary" disabled={busy || visualMemoryCount < 2 || isJobActive} onClick={() => void startAnalysis()}>Cerrar aportes y analizar</button></div>}
         {canContribute && workspace.status !== "collecting" && <div className="functional-notice"><b>Los aportes están cerrados.</b><p>El propietario puede reabrir la carpeta si faltan recuerdos.</p>{isOwner && workspace.status === "archived" && !isJobActive && <button className="functional-button functional-button-light" onClick={() => void reopenContributions()}>Reabrir aportes</button>}</div>}
       </div>}
 

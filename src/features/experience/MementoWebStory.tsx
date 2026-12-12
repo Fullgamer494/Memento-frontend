@@ -239,6 +239,7 @@ export function MementoWebStory({
     kind: string;
     caption: string;
     note?: string | null;
+    authorName?: string | null;
   } | null>(null);
 
   useEffect(() => {
@@ -439,6 +440,8 @@ export function MementoWebStory({
     section h2{font-family:"${art.displayFont}",serif;font-size:2.1rem;margin:0}
     .note{font-family:"${art.handFont}",cursive;font-size:1.6rem;color:${art.primaryAccent}}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .grid figure{margin:0;display:grid;gap:6px}
+    .grid figcaption{font-family:"${art.monoFont}",monospace;font-size:11px;font-weight:700;opacity:.72}
     .grid img{width:100%;height:260px;object-fit:cover;border-radius:14px}
     footer{display:grid;justify-items:center;gap:12px;text-align:center;padding:48px 24px;background:#0C090D;color:#fff;font-family:"${art.monoFont}",monospace;font-size:13px}
   </style>
@@ -458,7 +461,12 @@ export function MementoWebStory({
         const imgs = (m.mediaIds ?? [])
           .map((id) => mediaById.get(id))
           .filter((a) => a && a.kind === "photo")
-          .map((a) => `<img src="${a!.url}" alt="${(m.title ?? "").replace(/"/g, "&quot;")}" />`)
+          .map((a) => {
+            const imgTag = `<img src="${a!.url}" alt="${(m.title ?? "").replace(/"/g, "&quot;")}" />`;
+            return a!.authorName
+              ? `<figure>${imgTag}<figcaption>Foto de ${a!.authorName.replace(/</g, "&lt;")}</figcaption></figure>`
+              : imgTag;
+          })
           .join("");
         return `<section>
           <div style="font-family:'${art.monoFont}',monospace;font-size:12px;color:${art.primaryAccent};font-weight:700">CAPÍTULO ${String(idx + 1).padStart(2, "0")}</div>
@@ -774,6 +782,7 @@ export function MementoWebStory({
                               kind: asset.kind,
                               caption: note,
                               note: asset.contextNote,
+                              authorName: asset.authorName ?? null,
                             });
                           }}
                         >
@@ -784,6 +793,9 @@ export function MementoWebStory({
                             ) : asset.kind === "video" ? (
                               <video src={asset.url} muted playsInline loop autoPlay />
                             ) : null}
+                            {asset.authorName && (
+                              <span className="ws-polaroid-author">Foto · {asset.authorName}</span>
+                            )}
                           </div>
                           <div className="ws-polaroid-caption">
                             <span>{aIdx === 0 ? note : asset.contextNote || moment.title}</span>
@@ -941,6 +953,9 @@ export function MementoWebStory({
                 ) : activeCineVisual?.kind === "video" ? (
                   <video src={activeCineVisual.url} controls playsInline autoPlay muted loop />
                 ) : null}
+                {activeCineVisual?.authorName && (
+                  <span className="ws-cine-author">Foto · {activeCineVisual.authorName}</span>
+                )}
                 <div className="ws-polaroid-caption">
                   <span>{activeCineMoment.handwrittenNote || activeCineMoment.headline || activeCineMoment.title}</span>
                   <small>
@@ -1027,6 +1042,7 @@ export function MementoWebStory({
             <div className="ws-lightbox-meta">
               <div>
                 <h4>{lightbox.caption}</h4>
+                {lightbox.authorName && <span className="ws-lightbox-author">Foto de {lightbox.authorName}</span>}
                 {lightbox.note && <p>{lightbox.note}</p>}
               </div>
               <button
