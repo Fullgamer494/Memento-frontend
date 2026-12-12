@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { buildLivePhotoName, captureDeviceLocation } from "../../lib/media-metadata";
 import {
+  CAMERA_FILTERS,
   NEUTRAL_ADJUSTMENTS,
   PRESET_ADJUSTMENTS,
   analyzeLiveFrame,
   computeAutoEnhance,
   createThumbnailBase64,
+  getCameraFilter,
   renderEnhancedCanvas,
+  type CameraFilterId,
   type LiveSceneAnalysis,
   type PhotoAdjustments,
 } from "../../lib/photo-enhancer";
@@ -62,6 +65,8 @@ export function LiveCameraCapture({
   const [focusPoint, setFocusPoint] = useState<{ x: number; y: number; key: number } | null>(null);
   const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [flash, setFlash] = useState(false);
+  const [activeFilterId, setActiveFilterId] = useState<CameraFilterId>("none");
+  const activeFilter = getCameraFilter(activeFilterId);
 
   // Captured review & AI enhancement state
   const [hasCapture, setHasCapture] = useState(false);
@@ -192,12 +197,16 @@ export function LiveCameraCapture({
     return () => window.clearInterval(timer);
   }, [cameraReady, hasCapture]);
 
-  // Render preview canvas whenever captured frame or adjustments change
+  // Render preview canvas whenever captured frame, filter, or adjustments change
   useEffect(() => {
     if (!hasCapture || !rawCanvasRef.current || !previewCanvasRef.current) return;
     const source = rawCanvasRef.current;
+    const adj = enhanceMode === "original" ? NEUTRAL_ADJUSTMENTS : activeAdjustments;
+    const appliedFilter: CameraFilterId = enhanceMode === "original" ? "none" : activeFilterId;
     const rendered =
-      enhanceMode === "original" ? source : renderEnhancedCanvas(source, activeAdjustments);
+      enhanceMode === "original" && appliedFilter === "none"
+        ? source
+        : renderEnhancedCanvas(source, adj, appliedFilter);
     const target = previewCanvasRef.current;
     target.width = rendered.width;
     target.height = rendered.height;
@@ -206,7 +215,7 @@ export function LiveCameraCapture({
       ctx.clearRect(0, 0, target.width, target.height);
       ctx.drawImage(rendered, 0, 0);
     }
-  }, [hasCapture, enhanceMode, activeAdjustments]);
+  }, [hasCapture, enhanceMode, activeAdjustments, activeFilterId]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -293,6 +302,17 @@ export function LiveCameraCapture({
     }
   }
 
+  function selectFilter(id: CameraFilterId) {
+    if (id !== activeFilterId) {
+      storySound.playPageTurn();
+    }
+    setActiveFilterId(id);
+    if (hasCapture && enhanceMode === "original" && id !== "none") {
+      setEnhanceMode("ai");
+      setActiveAdjustments(aiAdjustments ?? PRESET_ADJUSTMENTS.natural);
+    }
+  }
+
   function selectEnhanceMode(next: EnhanceMode) {
     setEnhanceMode(next);
     if (next === "original") {
@@ -323,7 +343,7 @@ export function LiveCameraCapture({
       const finalCanvas =
         enhanceMode === "original"
           ? rawCanvasRef.current
-          : renderEnhancedCanvas(rawCanvasRef.current, activeAdjustments);
+          : renderEnhancedCanvas(rawCanvasRef.current, activeAdjustments, activeFilterId);
 
       const blob = await new Promise<Blob | null>((resolve) => finalCanvas.toBlob(resolve, "image/jpeg", 0.92));
       if (!blob) return;
@@ -436,15 +456,19 @@ export function LiveCameraCapture({
               <video
                 ref={videoRef}
                 className={`live-camera-video ${facingMode === "user" ? "is-mirrored" : ""}`}
+                style={{ filter: activeFilter.cssFilter }}
                 autoPlay
                 playsInline
                 muted
               />
+              {activeFilter.overlayClass && (
+                <div className={`live-camera-filter-fx ${activeFilter.overlayClass}`} aria-hidden="true" />
+              )}
               {!cameraReady && <div className="live-camera-loading">Iniciando cámara y autoenfoque…</div>}
               {cameraReady && scene && (
                 <div className={`live-camera-scene-pill is-${scene.status}`}>
                   <Icon name="sparkles" />
-                  <span>{scene.label}</span>
+                  <span>{activeFilterId !== "none" ? `${activeFilter.label} · ${scene.label}` : scene.label}</span>
                 </div>
               )}
               {showGrid && cameraReady && (
@@ -478,6 +502,25 @@ export function LiveCameraCapture({
         <footer className="live-camera-controls">
           {quotaReached ? null : hasCapture ? (
             <div className="live-camera-enhance-panel">
+              <div className="live-filter-carousel is-compact" role="radiogroup" aria-label="Filtros de foto">
+                {CAMERA_FILTERS.map((item) => {
+                  const selected = enhanceMode !== "original" && activeFilterId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={`live-filter-bubble ${selected ? "is-active" : ""}`}
+                      onClick={() => selectFilter(item.id)}
+                    >
+                      <span className="live-filter-orb" style={{ background: item.swatch }} aria-hidden="true" />
+                      <small>{item.label}</small>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="live-camera-presets" role="group" aria-label="Modos de retoque">
                 <button type="button" className={enhanceMode === "ai" ? "is-active" : ""} onClick={() => selectEnhanceMode("ai")}>
                   <Icon name="sparkles" /> Auto IA
@@ -536,28 +579,49 @@ export function LiveCameraCapture({
               </div>
             </div>
           ) : (
-            <div className="live-camera-capture-bar">
-              <span className="live-camera-hint">
-                {captureLocation && coords ? "Toca para enfocar · GPS y fecha listos" : "Toca la imagen para autoenfocar"}
-              </span>
-              <button
-                type="button"
-                className="live-camera-shutter"
-                aria-label="Tomar foto"
-                disabled={!cameraReady || Boolean(cameraError)}
-                onClick={capturePhoto}
-              >
-                <span />
-              </button>
-              <button
-                type="button"
-                className="live-camera-flip"
-                disabled={!cameraReady || Boolean(cameraError)}
-                onClick={() => setFacingMode((prev) => (prev === "environment" ? "user" : "environment"))}
-              >
-                <Icon name="camera" />
-                <span>{facingMode === "environment" ? "Frontal" : "Trasera"}</span>
-              </button>
+            <div className="live-camera-live-footer">
+              <div className="live-filter-carousel" role="radiogroup" aria-label="Filtros de cámara en vivo">
+                {CAMERA_FILTERS.map((item) => {
+                  const selected = activeFilterId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={`live-filter-bubble ${selected ? "is-active" : ""}`}
+                      onClick={() => selectFilter(item.id)}
+                    >
+                      <span className="live-filter-orb" style={{ background: item.swatch }} aria-hidden="true" />
+                      <small>{item.label}</small>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="live-camera-capture-bar">
+                <span className="live-camera-hint">
+                  {captureLocation && coords ? "Toca para enfocar · GPS y fecha listos" : "Toca la imagen para autoenfocar"}
+                </span>
+                <button
+                  type="button"
+                  className="live-camera-shutter"
+                  aria-label="Tomar foto"
+                  disabled={!cameraReady || Boolean(cameraError)}
+                  onClick={capturePhoto}
+                >
+                  <span />
+                </button>
+                <button
+                  type="button"
+                  className="live-camera-flip"
+                  disabled={!cameraReady || Boolean(cameraError)}
+                  onClick={() => setFacingMode((prev) => (prev === "environment" ? "user" : "environment"))}
+                >
+                  <Icon name="camera" />
+                  <span>{facingMode === "environment" ? "Frontal" : "Trasera"}</span>
+                </button>
+              </div>
             </div>
           )}
         </footer>

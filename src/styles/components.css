@@ -549,6 +549,81 @@
 }
 .live-camera-sliders label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.82); }
 .live-camera-sliders input[type=range] { width: 100%; accent-color: var(--yellow); }
+
+/* Snapchat-style Circular Live Camera Filter Carousel & Atmospheric Overlays */
+.live-camera-live-footer { display: grid; gap: 14px; }
+.live-filter-carousel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 4px 2px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.live-filter-carousel::-webkit-scrollbar { display: none; }
+.live-filter-bubble {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 58px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.76);
+  scroll-snap-align: center;
+  transition: transform 160ms ease, color 160ms ease;
+}
+.live-filter-orb {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,.45);
+  box-shadow: 0 4px 12px rgba(0,0,0,.42);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.live-filter-carousel.is-compact .live-filter-orb { width: 38px; height: 38px; }
+.live-filter-bubble small { font-size: 11px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.live-filter-bubble:hover .live-filter-orb { transform: scale(1.06); border-color: #FFFFFF; }
+.live-filter-bubble.is-active { color: var(--yellow); }
+.live-filter-bubble.is-active .live-filter-orb {
+  transform: scale(1.12);
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(249, 194, 46, 0.34), 0 6px 16px rgba(0,0,0,.5);
+}
+.live-camera-filter-fx {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.live-camera-filter-fx.is-filter-polaroid {
+  background: radial-gradient(circle at center, rgba(255, 245, 220, 0.08) 45%, rgba(12, 9, 13, 0.28) 100%);
+}
+.live-camera-filter-fx.is-filter-retro {
+  background:
+    radial-gradient(circle at 8% 14%, rgba(249, 140, 62, 0.32), transparent 52%),
+    radial-gradient(circle at center, transparent 42%, rgba(12, 9, 13, 0.36) 100%);
+}
+.live-camera-filter-fx.is-filter-kodak {
+  background: radial-gradient(circle at center, rgba(255, 210, 120, 0.06) 45%, rgba(12, 9, 13, 0.3) 100%);
+}
+.live-camera-filter-fx.is-filter-sunset {
+  background:
+    radial-gradient(circle at 90% 14%, rgba(224, 26, 79, 0.28), transparent 54%),
+    radial-gradient(circle at center, transparent 48%, rgba(12, 9, 13, 0.24) 100%);
+}
+.live-camera-filter-fx.is-filter-dreamy {
+  background: radial-gradient(circle at center, rgba(160, 225, 240, 0.1) 40%, rgba(244, 182, 194, 0.18) 100%);
+}
+.live-camera-filter-fx.is-filter-cine {
+  background: radial-gradient(circle at center, rgba(20, 80, 96, 0.08) 42%, rgba(12, 9, 13, 0.38) 100%);
+}
+.live-camera-filter-fx.is-filter-bw {
+  background: radial-gradient(circle at center, transparent 45%, rgba(12, 9, 13, 0.34) 100%);
+}
 .live-upload-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .live-quota-pill {
   display: inline-flex;
