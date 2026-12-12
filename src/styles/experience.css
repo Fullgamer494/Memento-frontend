@@ -20,11 +20,44 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .functional-workspace-tabs #tab-outputs.is-active { background: var(--pink); color: var(--on-ink); }
 .functional-workspace-tabs #tab-activity.is-active { background: var(--ink); color: var(--on-ink); }
 .functional-workspace-tabs .tab-count { min-width: 24px; }
-.functional-empty-card { align-items: center; justify-content: center; text-align: center; border: 1px solid var(--border); background: var(--surface); gap: 12px; }
-.functional-empty-card h3, .functional-empty-card h2 { max-width: 36ch; margin: 8px 0 0; font-size: clamp(20px,2vw,26px); }
+.functional-empty-card { align-items: center; justify-content: center; text-align: center; border: 1px solid var(--border); background: var(--surface); gap: 14px; }
+.functional-empty-card h3, .functional-empty-card h2 { max-width: 36ch; margin: 4px 0 0; font-size: clamp(20px,2vw,26px); }
 .functional-empty-card p { margin: 0; max-width: 52ch; text-align: center; }
-.functional-empty-card > .ui-icon { display: grid; width: 58px; height: 58px; padding: 15px; border-radius: 18px; background: var(--info-soft); color: var(--ink); }
-.functional-empty-card .functional-button { margin-top: 12px; }
+.functional-empty-card > .ui-icon,
+.functional-empty-card > span.ui-icon:first-child {
+  display: grid;
+  place-items: center;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  padding: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.functional-empty-card > span.live-empty-badge:first-child {
+  flex: 0 0 74px;
+  width: 74px;
+  height: 74px;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.functional-empty-card > span.empty-default-icon:first-child {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: var(--cyan);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.functional-empty-card .functional-button { margin-top: 10px; }
 .memory-loader { position: relative; display: inline-block; flex: 0 0 84px; width: 84px; height: 68px; margin: 4px; }
 .memory-loader > span { position: absolute; top: 9px; left: 24px; width: 35px; height: 44px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cyan); box-shadow: 2px 3px 0 var(--ink); animation: memory-loading 1500ms ease-in-out infinite; }
 .memory-loader > span:nth-child(2) { background: var(--yellow); animation-delay: -1000ms; }

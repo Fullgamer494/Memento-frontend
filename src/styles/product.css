@@ -313,7 +313,7 @@ body:has(.functional-app) { background: var(--surface-soft); }
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 .functional-agent-pill {
   padding: 13px 14px;
