@@ -114,6 +114,42 @@
   transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
+.ws-brand-mark {
+  display: block;
+  width: 24px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.ws-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ws-brand-lockup img {
+  display: block;
+  width: 36px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.ws-brand-lockup-inline {
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.ws-brand-lockup-inline img {
+  width: 30px;
+  height: 19px;
+}
+
 .ws-pill-btn:hover {
   background: rgba(255, 255, 255, 0.18);
   transform: translateY(-1px);

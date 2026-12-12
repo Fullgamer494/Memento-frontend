@@ -366,32 +366,51 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
     window.setTimeout(() => setPoppedSticker((cur) => (cur === id ? null : cur)), 650);
   }
 
-  function exportStandaloneHtml() {
+  async function exportStandaloneHtml() {
     storySound.playSparkle(1.15);
     const title = data?.title || workspace.name;
+    let brandLogoSrc = `${window.location.origin}/assets/brand/memento-mark.png`;
+    try {
+      const response = await fetch("/assets/brand/memento-mark.png");
+      if (response.ok) {
+        const blob = await response.blob();
+        brandLogoSrc = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : brandLogoSrc);
+          reader.onerror = () => resolve(brandLogoSrc);
+          reader.readAsDataURL(blob);
+        });
+      }
+    } catch {
+      /* Keep absolute URL fallback */
+    }
     const html = `<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="${brandLogoSrc}" />
   <title>${title.replace(/</g, "&lt;")} · Memento</title>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@700&family=Fraunces:wght@700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet"/>
   <style>
     body{margin:0;background:${art.canvasColor};color:${art.inkColor};font-family:"${art.bodyFont}",system-ui,sans-serif;line-height:1.65}
     header{min-height:82vh;display:grid;place-items:center;text-align:center;padding:64px 24px;background:#0C090D;color:#fff}
+    .brand-lockup{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.03em;color:#fff}
+    .brand-lockup img{width:34px;height:22px;object-fit:contain;display:block}
     h1{font-family:"${art.displayFont}",serif;font-size:clamp(2.6rem,7vw,5.4rem);margin:14px 0}
     main{max-width:980px;margin:0 auto;padding:64px 24px;display:grid;gap:72px}
     section{display:grid;gap:18px;padding:32px;border-radius:24px;background:#fff;color:#0C090D;box-shadow:0 20px 44px rgba(12,9,13,.12)}
     section h2{font-family:"${art.displayFont}",serif;font-size:2.1rem;margin:0}
     .note{font-family:"${art.handFont}",cursive;font-size:1.6rem;color:${art.primaryAccent}}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-    img{width:100%;height:260px;object-fit:cover;border-radius:14px}
-    footer{text-align:center;padding:48px 24px;background:#0C090D;color:#fff;font-family:"${art.monoFont}",monospace;font-size:13px}
+    .grid img{width:100%;height:260px;object-fit:cover;border-radius:14px}
+    footer{display:grid;justify-items:center;gap:12px;text-align:center;padding:48px 24px;background:#0C090D;color:#fff;font-family:"${art.monoFont}",monospace;font-size:13px}
   </style>
 </head>
 <body>
   <header>
     <div>
+      <div class="brand-lockup"><img src="${brandLogoSrc}" alt="Memento" width="34" height="22" /><span>memento</span></div>
       <div style="font-family:'${art.monoFont}',monospace;letter-spacing:.15em;color:${art.secondaryAccent}">${art.albumSubtitle.replace(/</g, "&lt;")}</div>
       <h1>${title.replace(/</g, "&lt;")}</h1>
       <p style="max-width:560px;margin:0 auto;opacity:.82">${(workspace.description ?? "").replace(/</g, "&lt;")}</p>
@@ -415,7 +434,10 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
       })
       .join("")}
   </main>
-  <footer>HECHO CON MEMENTO · ${moments.length} CAPÍTULOS</footer>
+  <footer>
+    <div class="brand-lockup" style="margin-bottom:0"><img src="${brandLogoSrc}" alt="Memento" width="30" height="19" /><span>memento</span></div>
+    <div>HECHO CON MEMENTO · ${moments.length} CAPÍTULOS</div>
+  </footer>
 </body>
 </html>`;
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -489,7 +511,15 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
               onClose();
             }}
           >
-            <Icon name="chevron-left" /> Volver a Memento
+            <Icon name="chevron-left" />
+            <img
+              className="ws-brand-mark"
+              src="/assets/brand/memento-mark.png"
+              width={24}
+              height={15}
+              alt="Memento"
+            />
+            Volver a Memento
           </button>
         </div>
 
@@ -590,6 +620,10 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
             })}
 
             <div className="ws-hero-content">
+              <span className="ws-brand-lockup" aria-label="Memento">
+                <img src="/assets/brand/memento-mark.png" width={36} height={23} alt="Memento" />
+                <span>memento</span>
+              </span>
               <span className="ws-hero-kicker">
                 <Icon name="sparkles" /> {art.albumSubtitle}
               </span>
@@ -779,6 +813,10 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
               </div>
 
               <div className="ws-finale-copy">
+                <span className="ws-brand-lockup ws-brand-lockup-inline" aria-label="Memento">
+                  <img src="/assets/brand/memento-mark.png" width={30} height={19} alt="Memento" />
+                  <span>memento</span>
+                </span>
                 <span style={{ fontFamily: "var(--ws-mono)", fontSize: 12, color: "var(--ws-secondary)", letterSpacing: "0.14em" }}>
                   SOUNDTRACK ORIGINAL & KIT COMPLETO
                 </span>
@@ -811,7 +849,7 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
                       Descargar Portada LP
                     </a>
                   )}
-                  <button type="button" className="ws-kit-link" onClick={exportStandaloneHtml}>
+                  <button type="button" className="ws-kit-link" onClick={() => void exportStandaloneHtml()}>
                     Exportar esta web (.html)
                   </button>
                 </div>
