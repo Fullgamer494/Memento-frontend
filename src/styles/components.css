@@ -59,7 +59,7 @@
 .create-banner-copy > span:first-child { font-size: 13px; }
 .functional-create-banner strong { font-size: clamp(28px,3.1vw,42px); line-height: 1.08; letter-spacing: -.055em; }
 .create-banner-action { display: flex; align-items: center; gap: 12px; width: fit-content; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 700; }
-.create-banner-action .ui-icon { width: 18px; height: 18px; }
+.create-banner-action .ui-icon { flex: 0 0 18px; width: 18px; height: 18px; }
 .create-banner-art { display: grid; place-items: center; width: 140px; height: 160px; margin-left: auto; margin-right: 20px; border: 2px solid var(--ink); border-radius: 24px; transform: rotate(8deg); background: var(--warning-soft); color: var(--ink); box-shadow: -16px 14px 0 var(--ink); }
 .create-banner-art > .ui-icon { width: 72px; height: 72px; }
 .create-banner-art > span:last-child { display: grid; place-items: center; width: 44px; height: 44px; position: absolute; right: -15px; bottom: -12px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 30px; }
@@ -73,18 +73,23 @@
 .workspace-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .workspace-kind { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
 .workspace-kind .ui-icon { width: 18px; height: 18px; flex-basis: 18px; }
-.workspace-delete { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid currentColor; border-radius: 99px; background: transparent; color: inherit; font-size: 13px; font-weight: 600; }
-.workspace-delete .ui-icon { width: 17px; height: 17px; flex-basis: 17px; }
+.workspace-delete { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid rgba(12,9,13,.24); border-radius: 99px; background: rgba(255,255,255,.32); color: inherit; font-size: 13px; font-weight: 700; transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease; }
+.functional-workspace-card[data-accent=pink] .workspace-delete { border-color: rgba(255,255,255,.36); background: rgba(255,255,255,.14); }
+.workspace-delete .ui-icon { flex: 0 0 15px; width: 15px; min-width: 15px; height: 15px; }
 .workspace-delete:hover:not(:disabled) { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.functional-workspace-card[data-accent=pink] .workspace-delete:hover:not(:disabled) { background: var(--surface); color: var(--ink); border-color: var(--surface); }
 .workspace-card-open { display: flex; flex: 1; flex-direction: column; align-items: stretch; gap: 16px; width: 100%; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: left; }
 .workspace-card-open h3 { margin: 0; font-size: var(--title-card); font-weight: 800; line-height: 1.12; letter-spacing: -.055em; overflow-wrap: anywhere; }
 .workspace-description { min-height: 3.3em; margin: 0 0 8px; font-size: 15px; line-height: 1.65; }
-.functional-workspace-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; padding-top: 20px; border-top: 1px solid currentColor; }
+.functional-workspace-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(12,9,13,.22); }
+.functional-workspace-card[data-accent=pink] .functional-workspace-bottom { border-top-color: rgba(255,255,255,.28); }
 .functional-workspace-bottom > span:first-child { display: grid; gap: 3px; min-width: 0; }
 .functional-workspace-bottom strong { font-size: 14px; font-weight: 700; }
 .functional-workspace-bottom small { font-size: 12px; overflow-wrap: anywhere; }
-.workspace-open-action { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
-.workspace-open-action .ui-icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--ink); color: var(--on-ink); }
+.workspace-open-action { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.workspace-open-action .ui-icon { flex: 0 0 32px; width: 32px; min-width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--ink); color: var(--on-ink); transition: transform 160ms ease; }
+.functional-workspace-card[data-accent=pink] .workspace-open-action .ui-icon { background: var(--surface); color: var(--ink); }
+.workspace-card-open:hover .workspace-open-action .ui-icon { transform: translateX(3px); }
 .dashboard-loading { display: flex; align-items: center; gap: 14px; padding: 40px 0; color: var(--muted); font-size: 15px; }
 
 /* Forms and media use different densities but share type, borders and actions. */
@@ -230,7 +235,7 @@
   .create-banner-copy { max-width: none; }
   .functional-workspace-tabs button { padding: 10px; }
   .functional-workspace-tabs .tab-count { display: none; }
-  .workspace-delete { width: 44px; padding: 10px; }
+  .workspace-delete { width: 40px; height: 40px; min-height: 40px; padding: 0; }
   .workspace-delete > span:not(.ui-icon) { display: none; }
   .workspace-open-action { gap: 0; font-size: 0; }
 }
