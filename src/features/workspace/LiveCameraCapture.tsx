@@ -1,13 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { buildLivePhotoName, captureDeviceLocation } from "../../lib/media-metadata";
 import { Icon } from "../../ui/Icon";
 import { storySound } from "../experience/sound-fx";
 
+export interface LiveCapturePayload {
+  file: File;
+  originalName: string;
+  capturedAt: string;
+  latitude?: number;
+  longitude?: number;
+}
+
 interface LiveCameraCaptureProps {
   workspaceName: string;
+  nextPhotoNumber: number;
+  captureLocation: boolean;
   remainingPhotos: number | null;
   maxPhotos: number | null;
   busy: boolean;
-  onUpload: (file: File) => Promise<boolean>;
+  onUpload: (payload: LiveCapturePayload) => Promise<boolean>;
   onClose: () => void;
 }
 
@@ -15,6 +26,8 @@ const MAX_CAPTURE_EDGE = 2048;
 
 export function LiveCameraCapture({
   workspaceName,
+  nextPhotoNumber,
+  captureLocation,
   remainingPhotos,
   maxPhotos,
   busy,
@@ -26,10 +39,22 @@ export function LiveCameraCapture({
   const [facingMode, setFacingMode] = useState<"environment" | "user">("environment");
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [capturedFile, setCapturedFile] = useState<File | null>(null);
+  const [capturedPayload, setCapturedPayload] = useState<LiveCapturePayload | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [flash, setFlash] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!captureLocation) return;
+    let active = true;
+    void captureDeviceLocation().then((loc) => {
+      if (active && loc) setCoords(loc);
+    });
+    return () => {
+      active = false;
+    };
+  }, [captureLocation]);
 
   const stopStream = useCallback(() => {
     if (streamRef.current) {
@@ -89,12 +114,12 @@ export function LiveCameraCapture({
   );
 
   useEffect(() => {
-    if (capturedFile) return;
+    if (capturedPayload) return;
     void startCamera(facingMode);
     return () => {
       stopStream();
     };
-  }, [facingMode, capturedFile, startCamera, stopStream]);
+  }, [facingMode, capturedPayload, startCamera, stopStream]);
 
   useEffect(() => {
     return () => {
@@ -140,11 +165,17 @@ export function LiveCameraCapture({
     canvas.toBlob(
       (blob) => {
         if (!blob) return;
-        const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-        const file = new File([blob], `memento-vivo-${stamp}.jpg`, { type: "image/jpeg" });
+        const humanTitle = buildLivePhotoName(workspaceName, nextPhotoNumber);
+        const safeSlug = humanTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foto-en-vivo";
+        const file = new File([blob], `${safeSlug}.jpg`, { type: "image/jpeg" });
         const url = URL.createObjectURL(blob);
         stopStream();
-        setCapturedFile(file);
+        setCapturedPayload({
+          file,
+          originalName: humanTitle,
+          capturedAt: new Date().toISOString(),
+          ...(coords ? { latitude: coords.latitude, longitude: coords.longitude } : {}),
+        });
         setPreviewUrl((prev) => {
           if (prev) URL.revokeObjectURL(prev);
           return url;
@@ -158,18 +189,18 @@ export function LiveCameraCapture({
   function retake() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
-    setCapturedFile(null);
+    setCapturedPayload(null);
   }
 
   async function confirmUpload() {
-    if (!capturedFile || submitting || busy) return;
+    if (!capturedPayload || submitting || busy) return;
     setSubmitting(true);
     try {
-      const ok = await onUpload(capturedFile);
+      const ok = await onUpload(capturedPayload);
       if (ok) {
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         setPreviewUrl(null);
-        setCapturedFile(null);
+        setCapturedPayload(null);
         if (remainingPhotos !== null && remainingPhotos <= 1) {
           onClose();
         }
@@ -269,7 +300,9 @@ export function LiveCameraCapture({
             </div>
           ) : (
             <div className="live-camera-capture-bar">
-              <span className="live-camera-hint">Captura al instante · sin galería</span>
+              <span className="live-camera-hint">
+                {captureLocation && coords ? "Fecha y ubicación listas" : "Fecha automática · sin galería"}
+              </span>
               <button
                 type="button"
                 className="live-camera-shutter"

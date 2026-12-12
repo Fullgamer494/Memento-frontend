@@ -130,12 +130,19 @@ export function useWorkspace(session: Session | null, workspaceId: string | null
     return { session, workspaceId };
   };
 
-  const uploadAsset = useCallback(async (file: File, note?: string) => {
-    const context = requireSession();
-    const result = await api.uploadAsset(context.session, context.workspaceId, file, note);
-    await refresh(true);
-    return result.asset;
-  }, [session, workspaceId, refresh]);
+  const uploadAsset = useCallback(
+    async (
+      file: File,
+      note?: string,
+      meta?: { originalName?: string; capturedAt?: string; location?: string; latitude?: number; longitude?: number },
+    ) => {
+      const context = requireSession();
+      const result = await api.uploadAsset(context.session, context.workspaceId, file, note, meta);
+      await refresh(true);
+      return result.asset;
+    },
+    [session, workspaceId, refresh],
+  );
 
   const createNote = useCallback(async (text: string, capturedAt?: string) => {
     const context = requireSession();

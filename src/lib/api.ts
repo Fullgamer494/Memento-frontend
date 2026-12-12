@@ -49,6 +49,7 @@ export interface Asset {
   size_bytes: number;
   status: "pending" | "uploaded" | "analyzing" | "ready" | "failed";
   captured_at: string | null;
+  location?: string | null;
   context_note: string | null;
   drive_backup_status?: "not_requested" | "pending" | "succeeded" | "failed";
   drive_backup_error?: string | null;
@@ -318,7 +319,13 @@ export const api = {
       session,
       body: { text, capturedAt },
     }),
-  uploadAsset: async (session: Session, workspaceId: string, file: File, contextNote?: string) => {
+  uploadAsset: async (
+    session: Session,
+    workspaceId: string,
+    file: File,
+    contextNote?: string,
+    meta?: { originalName?: string; capturedAt?: string; location?: string; latitude?: number; longitude?: number },
+  ) => {
     const kind = file.type.startsWith("image/") ? "photo" : file.type.startsWith("video/") ? "video" : file.type.startsWith("audio/") ? "audio" : null;
     if (!kind) throw new Error("Elige una foto, un video o un archivo de audio compatible.");
 
@@ -331,9 +338,14 @@ export const api = {
       body: {
         kind,
         mimeType: file.type,
-        originalName: file.name,
+        originalName: meta?.originalName ?? file.name,
         sizeBytes: file.size,
         contextNote,
+        ...(meta?.capturedAt ? { capturedAt: meta.capturedAt } : {}),
+        ...(meta?.location ? { location: meta.location } : {}),
+        ...(meta?.latitude !== undefined && meta?.longitude !== undefined
+          ? { latitude: meta.latitude, longitude: meta.longitude }
+          : {}),
       },
     });
 
@@ -366,7 +378,7 @@ export const api = {
     session: Session,
     workspaceId: string,
     assetId: string,
-    body: { contextNote?: string | null; capturedAt?: string | null },
+    body: { contextNote?: string | null; capturedAt?: string | null; location?: string | null },
   ) => request<{ asset: Asset }>(`/workspaces/${workspaceId}/assets/${assetId}`, { method: "PATCH", session, body }),
   deleteAsset: (session: Session, workspaceId: string, assetId: string) =>
     request<void>(`/workspaces/${workspaceId}/assets/${assetId}`, { method: "DELETE", session }),
