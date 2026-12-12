@@ -390,7 +390,165 @@
   text-decoration: underline;
 }
 
-/* Live Camera-Only Upload Bar & Fullscreen Viewfinder */
+/* Live Event Info Panel, Empty Badge & AI Camera Viewfinder */
+.live-event-panel { display: grid; gap: 18px; }
+.live-event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.live-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.live-status-chip > i { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 3px rgba(224,26,79,.35); }
+.live-status-chip.is-before > i { background: var(--yellow); box-shadow: none; }
+.live-status-chip.is-after > i { background: #8E8691; box-shadow: none; }
+.live-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid rgba(12,9,13,.22);
+  border-radius: 99px;
+  background: rgba(255,255,255,.52);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.live-meta-pill .ui-icon { flex: 0 0 15px; width: 15px; height: 15px; }
+.live-event-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.live-event-body h3 { margin: 0 0 4px; font-size: clamp(20px,2vw,24px); font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.live-event-body p { margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.55; color: rgba(12,9,13,.82); }
+.live-open-camera-btn { gap: 10px; padding-inline: 20px; }
+.live-open-camera-btn .ui-icon { flex: 0 0 20px; width: 20px; height: 20px; }
+.live-empty-badge {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.live-empty-badge .ui-icon { flex: 0 0 34px; width: 34px; height: 34px; }
+.empty-default-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--info-soft);
+  color: var(--ink);
+}
+.empty-default-icon .ui-icon { flex: 0 0 28px; width: 28px; height: 28px; }
+.live-camera-top-right { display: flex; align-items: center; gap: 8px; }
+.live-camera-mini-btn {
+  min-width: 40px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 99px;
+  background: rgba(255,255,255,.08);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+.live-camera-mini-btn.is-active { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.live-camera-stage.is-tappable { cursor: crosshair; }
+.live-camera-scene-pill, .live-camera-ai-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 32px);
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(12, 9, 13, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-camera-scene-pill .ui-icon, .live-camera-ai-banner .ui-icon { flex: 0 0 15px; width: 15px; height: 15px; color: var(--yellow); }
+.live-camera-scene-pill.is-optimal .ui-icon { color: var(--cyan); }
+.live-camera-scene-pill.is-backlit .ui-icon { color: var(--coral); }
+.live-camera-thirds { pointer-events: none; position: absolute; inset: 0; z-index: 2; }
+.live-camera-thirds i { position: absolute; background: rgba(255,255,255,.22); }
+.live-camera-thirds i:nth-child(1) { top: 0; bottom: 0; left: 33.333%; width: 1px; }
+.live-camera-thirds i:nth-child(2) { top: 0; bottom: 0; left: 66.666%; width: 1px; }
+.live-camera-thirds i:nth-child(3) { left: 0; right: 0; top: 33.333%; height: 1px; }
+.live-camera-thirds i:nth-child(4) { left: 0; right: 0; top: 66.666%; height: 1px; }
+.live-camera-reticle {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--yellow);
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px rgba(12,9,13,.45);
+  display: grid;
+  place-items: end center;
+  padding-bottom: 4px;
+  animation: live-af-lock 240ms cubic-bezier(.22,1,.36,1);
+}
+.live-camera-reticle span { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--yellow); text-shadow: 0 1px 4px #000; }
+@keyframes live-af-lock {
+  from { transform: translate(-50%, -50%) scale(1.38); opacity: .35; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.live-camera-enhance-panel { display: grid; gap: 14px; }
+.live-camera-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.live-camera-presets button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 99px;
+  background: rgba(255,255,255,.08);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 140ms ease, color 140ms ease;
+}
+.live-camera-presets button .ui-icon { flex: 0 0 14px; width: 14px; height: 14px; }
+.live-camera-presets button.is-active { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.live-camera-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.live-camera-sliders label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.82); }
+.live-camera-sliders input[type=range] { width: 100%; accent-color: var(--yellow); }
 .live-upload-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .live-quota-pill {
   display: inline-flex;

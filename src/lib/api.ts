@@ -380,6 +380,22 @@ export const api = {
     assetId: string,
     body: { contextNote?: string | null; capturedAt?: string | null; location?: string | null },
   ) => request<{ asset: Asset }>(`/workspaces/${workspaceId}/assets/${assetId}`, { method: "PATCH", session, body }),
+  enhancePhotoHint: (session: Session, workspaceId: string, imageBase64: string) =>
+    request<{
+      ai: boolean;
+      adjustments: {
+        brightness: number;
+        contrast: number;
+        saturation: number;
+        warmth: number;
+        shadows: number;
+        note: string;
+      } | null;
+    }>(`/workspaces/${workspaceId}/assets/enhance-hint`, {
+      method: "POST",
+      session,
+      body: { imageBase64, mimeType: "image/jpeg" },
+    }),
   deleteAsset: (session: Session, workspaceId: string, assetId: string) =>
     request<void>(`/workspaces/${workspaceId}/assets/${assetId}`, { method: "DELETE", session }),
   startJob: (session: Session, workspaceId: string, stage: "analysis" | "storyboard" | "render") =>

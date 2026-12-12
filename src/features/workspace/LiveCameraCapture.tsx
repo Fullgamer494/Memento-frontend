@@ -1,5 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { buildLivePhotoName, captureDeviceLocation } from "../../lib/media-metadata";
+import {
+  NEUTRAL_ADJUSTMENTS,
+  PRESET_ADJUSTMENTS,
+  analyzeLiveFrame,
+  computeAutoEnhance,
+  createThumbnailBase64,
+  renderEnhancedCanvas,
+  type LiveSceneAnalysis,
+  type PhotoAdjustments,
+} from "../../lib/photo-enhancer";
 import { Icon } from "../../ui/Icon";
 import { storySound } from "../experience/sound-fx";
 
@@ -18,11 +28,14 @@ interface LiveCameraCaptureProps {
   remainingPhotos: number | null;
   maxPhotos: number | null;
   busy: boolean;
+  onRequestAiEnhance?: (thumbnailBase64: string) => Promise<PhotoAdjustments | null>;
   onUpload: (payload: LiveCapturePayload) => Promise<boolean>;
   onClose: () => void;
 }
 
 const MAX_CAPTURE_EDGE = 2048;
+
+type EnhanceMode = "ai" | "original" | "natural" | "warm" | "crisp" | "custom";
 
 export function LiveCameraCapture({
   workspaceName,
@@ -31,18 +44,34 @@ export function LiveCameraCapture({
   remainingPhotos,
   maxPhotos,
   busy,
+  onRequestAiEnhance,
   onUpload,
   onClose,
 }: LiveCameraCaptureProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const scratchCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const rawCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
   const [facingMode, setFacingMode] = useState<"environment" | "user">("environment");
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [capturedPayload, setCapturedPayload] = useState<LiveCapturePayload | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [showGrid, setShowGrid] = useState(true);
+  const [scene, setScene] = useState<LiveSceneAnalysis | null>(null);
+  const [focusPoint, setFocusPoint] = useState<{ x: number; y: number; key: number } | null>(null);
   const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [flash, setFlash] = useState(false);
+
+  // Captured review & AI enhancement state
+  const [hasCapture, setHasCapture] = useState(false);
+  const [capturedAtIso, setCapturedAtIso] = useState<string>("");
+  const [enhanceMode, setEnhanceMode] = useState<EnhanceMode>("ai");
+  const [aiAdjustments, setAiAdjustments] = useState<PhotoAdjustments | null>(null);
+  const [activeAdjustments, setActiveAdjustments] = useState<PhotoAdjustments>(NEUTRAL_ADJUSTMENTS);
+  const [aiAnalyzing, setAiAnalyzing] = useState(false);
+  const [aiSource, setAiSource] = useState<"gemini" | "local" | null>(null);
+  const [showSliders, setShowSliders] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -67,10 +96,37 @@ export function LiveCameraCapture({
     setCameraReady(false);
   }, []);
 
+  const applyHardwareAutoFocus = useCallback(async (track: MediaStreamTrack, point?: { x: number; y: number }) => {
+    try {
+      const caps = (track.getCapabilities?.() ?? {}) as Record<string, unknown>;
+      const advanced: Record<string, unknown> = {};
+      const focusModes = Array.isArray(caps.focusMode) ? (caps.focusMode as string[]) : [];
+      const exposureModes = Array.isArray(caps.exposureMode) ? (caps.exposureMode as string[]) : [];
+      const wbModes = Array.isArray(caps.whiteBalanceMode) ? (caps.whiteBalanceMode as string[]) : [];
+
+      if (point) {
+        advanced.pointsOfInterest = [point];
+        if (focusModes.includes("single-shot")) advanced.focusMode = "single-shot";
+        else if (focusModes.includes("continuous")) advanced.focusMode = "continuous";
+      } else {
+        if (focusModes.includes("continuous")) advanced.focusMode = "continuous";
+        if (exposureModes.includes("continuous")) advanced.exposureMode = "continuous";
+        if (wbModes.includes("continuous")) advanced.whiteBalanceMode = "continuous";
+      }
+
+      if (Object.keys(advanced).length > 0) {
+        await track.applyConstraints({ advanced: [advanced] } as MediaTrackConstraints);
+      }
+    } catch {
+      /* Not every camera/browser exposes advanced focus constraints */
+    }
+  }, []);
+
   const startCamera = useCallback(
     async (mode: "environment" | "user") => {
       stopStream();
       setCameraError(null);
+      setScene(null);
       if (!navigator.mediaDevices?.getUserMedia) {
         setCameraError(
           "Tu navegador no permite abrir la cámara en directo aquí. Abre Memento en HTTPS desde un dispositivo con cámara; los eventos en vivo no permiten subir fotos desde la galería.",
@@ -89,6 +145,9 @@ export function LiveCameraCapture({
           stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         }
         streamRef.current = stream;
+        const videoTrack = stream.getVideoTracks()[0];
+        if (videoTrack) void applyHardwareAutoFocus(videoTrack);
+
         const video = videoRef.current;
         if (video) {
           video.srcObject = stream;
@@ -110,23 +169,44 @@ export function LiveCameraCapture({
         }
       }
     },
-    [stopStream],
+    [applyHardwareAutoFocus, stopStream],
   );
 
   useEffect(() => {
-    if (capturedPayload) return;
+    if (hasCapture) return;
     void startCamera(facingMode);
     return () => {
       stopStream();
     };
-  }, [facingMode, capturedPayload, startCamera, stopStream]);
+  }, [facingMode, hasCapture, startCamera, stopStream]);
 
+  // Real-time lightweight sharpness & lighting analyzer on the live viewfinder
   useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      stopStream();
-    };
-  }, [previewUrl, stopStream]);
+    if (!cameraReady || hasCapture) return;
+    if (!scratchCanvasRef.current) scratchCanvasRef.current = document.createElement("canvas");
+    const timer = window.setInterval(() => {
+      if (!videoRef.current || !scratchCanvasRef.current) return;
+      const result = analyzeLiveFrame(videoRef.current, scratchCanvasRef.current);
+      if (result) setScene(result);
+    }, 750);
+    return () => window.clearInterval(timer);
+  }, [cameraReady, hasCapture]);
+
+  // Render preview canvas whenever captured frame or adjustments change
+  useEffect(() => {
+    if (!hasCapture || !rawCanvasRef.current || !previewCanvasRef.current) return;
+    const source = rawCanvasRef.current;
+    const rendered =
+      enhanceMode === "original" ? source : renderEnhancedCanvas(source, activeAdjustments);
+    const target = previewCanvasRef.current;
+    target.width = rendered.width;
+    target.height = rendered.height;
+    const ctx = target.getContext("2d");
+    if (ctx) {
+      ctx.clearRect(0, 0, target.width, target.height);
+      ctx.drawImage(rendered, 0, 0);
+    }
+  }, [hasCapture, enhanceMode, activeAdjustments]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -138,6 +218,21 @@ export function LiveCameraCapture({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, stopStream, submitting]);
+
+  function handleViewfinderTap(event: MouseEvent<HTMLDivElement>) {
+    if (!cameraReady || hasCapture || cameraError) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const relX = Math.max(0.05, Math.min(0.95, (event.clientX - rect.left) / rect.width));
+    const relY = Math.max(0.05, Math.min(0.95, (event.clientY - rect.top) / rect.height));
+    setFocusPoint({ x: relX * 100, y: relY * 100, key: Date.now() });
+    const videoTrack = streamRef.current?.getVideoTracks()[0];
+    if (videoTrack) {
+      void applyHardwareAutoFocus(videoTrack, { x: relX, y: relY });
+    }
+    window.setTimeout(() => {
+      setFocusPoint((current) => (current && Date.now() - current.key >= 1300 ? null : current));
+    }, 1350);
+  }
 
   function capturePhoto() {
     const video = videoRef.current;
@@ -162,45 +257,91 @@ export function LiveCameraCapture({
     setFlash(true);
     window.setTimeout(() => setFlash(false), 180);
 
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const humanTitle = buildLivePhotoName(workspaceName, nextPhotoNumber);
-        const safeSlug = humanTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foto-en-vivo";
-        const file = new File([blob], `${safeSlug}.jpg`, { type: "image/jpeg" });
-        const url = URL.createObjectURL(blob);
-        stopStream();
-        setCapturedPayload({
-          file,
-          originalName: humanTitle,
-          capturedAt: new Date().toISOString(),
-          ...(coords ? { latitude: coords.latitude, longitude: coords.longitude } : {}),
-        });
-        setPreviewUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return url;
-        });
-      },
-      "image/jpeg",
-      0.92,
-    );
+    stopStream();
+    rawCanvasRef.current = canvas;
+    setCapturedAtIso(new Date().toISOString());
+
+    // Instant smart local auto-tone immediately (<30ms)
+    const localAuto = computeAutoEnhance(canvas);
+    setAiAdjustments(localAuto);
+    setActiveAdjustments(localAuto);
+    setEnhanceMode("ai");
+    setAiSource("local");
+    setShowSliders(false);
+    setHasCapture(true);
+
+    // Refine with Gemini Vision photo-grading advice asynchronously (non-blocking)
+    if (onRequestAiEnhance) {
+      const thumbB64 = createThumbnailBase64(canvas, 360);
+      if (thumbB64) {
+        setAiAnalyzing(true);
+        void onRequestAiEnhance(thumbB64)
+          .then((geminiAdj) => {
+            if (!geminiAdj || rawCanvasRef.current !== canvas) return;
+            setAiAdjustments(geminiAdj);
+            setAiSource("gemini");
+            setEnhanceMode((currentMode) => {
+              if (currentMode === "ai") setActiveAdjustments(geminiAdj);
+              return currentMode;
+            });
+          })
+          .catch(() => undefined)
+          .finally(() => {
+            if (rawCanvasRef.current === canvas) setAiAnalyzing(false);
+          });
+      }
+    }
+  }
+
+  function selectEnhanceMode(next: EnhanceMode) {
+    setEnhanceMode(next);
+    if (next === "original") {
+      setActiveAdjustments(NEUTRAL_ADJUSTMENTS);
+    } else if (next === "ai") {
+      setActiveAdjustments(aiAdjustments ?? PRESET_ADJUSTMENTS.natural);
+    } else if (next === "natural" || next === "warm" || next === "crisp") {
+      setActiveAdjustments(PRESET_ADJUSTMENTS[next]);
+    }
+  }
+
+  function nudgeAdjustment(key: keyof Omit<PhotoAdjustments, "note">, value: number) {
+    setEnhanceMode("custom");
+    setActiveAdjustments((prev) => ({ ...prev, [key]: value, note: "Ajuste manual personalizado" }));
   }
 
   function retake() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
-    setCapturedPayload(null);
+    rawCanvasRef.current = null;
+    setHasCapture(false);
+    setAiAnalyzing(false);
+    setShowSliders(false);
   }
 
   async function confirmUpload() {
-    if (!capturedPayload || submitting || busy) return;
+    if (!rawCanvasRef.current || submitting || busy) return;
     setSubmitting(true);
     try {
-      const ok = await onUpload(capturedPayload);
+      const finalCanvas =
+        enhanceMode === "original"
+          ? rawCanvasRef.current
+          : renderEnhancedCanvas(rawCanvasRef.current, activeAdjustments);
+
+      const blob = await new Promise<Blob | null>((resolve) => finalCanvas.toBlob(resolve, "image/jpeg", 0.92));
+      if (!blob) return;
+
+      const humanTitle = buildLivePhotoName(workspaceName, nextPhotoNumber);
+      const safeSlug = humanTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foto-en-vivo";
+      const file = new File([blob], `${safeSlug}.jpg`, { type: "image/jpeg" });
+
+      const ok = await onUpload({
+        file,
+        originalName: humanTitle,
+        capturedAt: capturedAtIso || new Date().toISOString(),
+        ...(coords ? { latitude: coords.latitude, longitude: coords.longitude } : {}),
+      });
       if (ok) {
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        setPreviewUrl(null);
-        setCapturedPayload(null);
+        rawCanvasRef.current = null;
+        setHasCapture(false);
+        setShowSliders(false);
         if (remainingPhotos !== null && remainingPhotos <= 1) {
           onClose();
         }
@@ -218,30 +359,46 @@ export function LiveCameraCapture({
         <header className="live-camera-top">
           <div className="live-camera-badge">
             <span className="live-camera-dot" aria-hidden="true" />
-            <span>EN VIVO · SOLO CÁMARA</span>
+            <span>{hasCapture ? "RETOQUE IA" : "EN VIVO · SOLO CÁMARA"}</span>
           </div>
-          {maxPhotos !== null && remainingPhotos !== null && (
-            <span className="live-camera-quota">
-              {remainingPhotos > 0
-                ? `${remainingPhotos} de ${maxPhotos} disponibles`
-                : `Límite alcanzado (${maxPhotos}/${maxPhotos})`}
-            </span>
-          )}
-          <button
-            type="button"
-            className="live-camera-close"
-            aria-label="Cerrar cámara"
-            disabled={submitting}
-            onClick={() => {
-              stopStream();
-              onClose();
-            }}
-          >
-            <Icon name="close" />
-          </button>
+          <div className="live-camera-top-right">
+            {maxPhotos !== null && remainingPhotos !== null && (
+              <span className="live-camera-quota">
+                {remainingPhotos > 0
+                  ? `${remainingPhotos}/${maxPhotos} fotos`
+                  : `Límite (${maxPhotos}/${maxPhotos})`}
+              </span>
+            )}
+            {!hasCapture && cameraReady && (
+              <button
+                type="button"
+                className={`live-camera-mini-btn ${showGrid ? "is-active" : ""}`}
+                aria-label="Mostrar u ocultar cuadrícula"
+                aria-pressed={showGrid}
+                onClick={() => setShowGrid((v) => !v)}
+              >
+                3×3
+              </button>
+            )}
+            <button
+              type="button"
+              className="live-camera-close"
+              aria-label="Cerrar cámara"
+              disabled={submitting}
+              onClick={() => {
+                stopStream();
+                onClose();
+              }}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
         </header>
 
-        <div className={`live-camera-stage ${flash ? "is-flashing" : ""}`}>
+        <div
+          className={`live-camera-stage ${flash ? "is-flashing" : ""} ${!hasCapture && cameraReady ? "is-tappable" : ""}`}
+          onClick={handleViewfinderTap}
+        >
           {quotaReached ? (
             <div className="live-camera-message">
               <Icon name="check" />
@@ -251,8 +408,20 @@ export function LiveCameraCapture({
                 Volver al evento
               </button>
             </div>
-          ) : previewUrl ? (
-            <img className="live-camera-preview" src={previewUrl} alt="Vista previa de la foto capturada" />
+          ) : hasCapture ? (
+            <>
+              <canvas ref={previewCanvasRef} className="live-camera-preview" />
+              <div className="live-camera-ai-banner">
+                <Icon name="sparkles" />
+                <span>
+                  {aiAnalyzing
+                    ? "Analizando luz y tono con IA…"
+                    : enhanceMode === "original"
+                      ? "Vista original sin retoque"
+                      : `${aiSource === "gemini" && enhanceMode === "ai" ? "IA · " : ""}${activeAdjustments.note ?? "Mejora natural aplicada"}`}
+                </span>
+              </div>
+            </>
           ) : cameraError ? (
             <div className="live-camera-message">
               <Icon name="camera" />
@@ -271,7 +440,31 @@ export function LiveCameraCapture({
                 playsInline
                 muted
               />
-              {!cameraReady && <div className="live-camera-loading">Iniciando cámara…</div>}
+              {!cameraReady && <div className="live-camera-loading">Iniciando cámara y autoenfoque…</div>}
+              {cameraReady && scene && (
+                <div className={`live-camera-scene-pill is-${scene.status}`}>
+                  <Icon name="sparkles" />
+                  <span>{scene.label}</span>
+                </div>
+              )}
+              {showGrid && cameraReady && (
+                <div className="live-camera-thirds" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              )}
+              {focusPoint && (
+                <div
+                  key={focusPoint.key}
+                  className="live-camera-reticle"
+                  style={{ left: `${focusPoint.x}%`, top: `${focusPoint.y}%` }}
+                  aria-hidden="true"
+                >
+                  <span>AF</span>
+                </div>
+              )}
               <div className="live-camera-frame" aria-hidden="true">
                 <i />
                 <i />
@@ -283,25 +476,69 @@ export function LiveCameraCapture({
         </div>
 
         <footer className="live-camera-controls">
-          {quotaReached ? null : previewUrl ? (
-            <div className="live-camera-review-actions">
-              <button type="button" className="live-camera-secondary" disabled={submitting} onClick={retake}>
-                Tomar otra
-              </button>
-              <button
-                type="button"
-                className="live-camera-primary"
-                disabled={submitting || busy}
-                onClick={() => void confirmUpload()}
-              >
-                <Icon name="check" />
-                {submitting || busy ? "Subiendo foto…" : "Subir al Memento"}
-              </button>
+          {quotaReached ? null : hasCapture ? (
+            <div className="live-camera-enhance-panel">
+              <div className="live-camera-presets" role="group" aria-label="Modos de retoque">
+                <button type="button" className={enhanceMode === "ai" ? "is-active" : ""} onClick={() => selectEnhanceMode("ai")}>
+                  <Icon name="sparkles" /> Auto IA
+                </button>
+                <button type="button" className={enhanceMode === "original" ? "is-active" : ""} onClick={() => selectEnhanceMode("original")}>
+                  Original
+                </button>
+                <button type="button" className={enhanceMode === "natural" ? "is-active" : ""} onClick={() => selectEnhanceMode("natural")}>
+                  Natural
+                </button>
+                <button type="button" className={enhanceMode === "warm" ? "is-active" : ""} onClick={() => selectEnhanceMode("warm")}>
+                  Cálida
+                </button>
+                <button type="button" className={enhanceMode === "crisp" ? "is-active" : ""} onClick={() => selectEnhanceMode("crisp")}>
+                  Nítida
+                </button>
+                <button type="button" className={`live-camera-tune-btn ${showSliders ? "is-active" : ""}`} onClick={() => setShowSliders((v) => !v)}>
+                  Ajustar
+                </button>
+              </div>
+
+              {showSliders && (
+                <div className="live-camera-sliders">
+                  <label>
+                    <span>Brillo</span>
+                    <input type="range" min={-20} max={30} value={activeAdjustments.brightness} onChange={(e) => nudgeAdjustment("brightness", Number(e.target.value))} />
+                  </label>
+                  <label>
+                    <span>Contraste</span>
+                    <input type="range" min={-15} max={28} value={activeAdjustments.contrast} onChange={(e) => nudgeAdjustment("contrast", Number(e.target.value))} />
+                  </label>
+                  <label>
+                    <span>Iluminación</span>
+                    <input type="range" min={0} max={45} value={activeAdjustments.shadows} onChange={(e) => nudgeAdjustment("shadows", Number(e.target.value))} />
+                  </label>
+                  <label>
+                    <span>Calidez</span>
+                    <input type="range" min={-18} max={20} value={activeAdjustments.warmth} onChange={(e) => nudgeAdjustment("warmth", Number(e.target.value))} />
+                  </label>
+                </div>
+              )}
+
+              <div className="live-camera-review-actions">
+                <button type="button" className="live-camera-secondary" disabled={submitting} onClick={retake}>
+                  Tomar otra
+                </button>
+                <button
+                  type="button"
+                  className="live-camera-primary"
+                  disabled={submitting || busy}
+                  onClick={() => void confirmUpload()}
+                >
+                  <Icon name="check" />
+                  {submitting || busy ? "Subiendo foto…" : "Subir al Memento"}
+                </button>
+              </div>
             </div>
           ) : (
             <div className="live-camera-capture-bar">
               <span className="live-camera-hint">
-                {captureLocation && coords ? "Fecha y ubicación listas" : "Fecha automática · sin galería"}
+                {captureLocation && coords ? "Toca para enfocar · GPS y fecha listos" : "Toca la imagen para autoenfocar"}
               </span>
               <button
                 type="button"

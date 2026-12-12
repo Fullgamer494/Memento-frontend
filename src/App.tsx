@@ -40,6 +40,23 @@ function formatDate(value?: string | null) {
   return Number.isNaN(parsed.getTime()) ? "" : new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" }).format(parsed);
 }
 
+function formatEventWindow(startIso?: string | null, endIso?: string | null) {
+  if (!startIso || !endIso) return "";
+  const start = new Date(startIso);
+  const end = new Date(endIso);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return "";
+  const sameDay =
+    start.getFullYear() === end.getFullYear() &&
+    start.getMonth() === end.getMonth() &&
+    start.getDate() === end.getDate();
+  const timeFmt = new Intl.DateTimeFormat("es-MX", { hour: "numeric", minute: "2-digit" });
+  const dayFmt = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" });
+  if (sameDay) {
+    return `${dayFmt.format(start)} · ${timeFmt.format(start)} – ${timeFmt.format(end)}`;
+  }
+  return `${dayFmt.format(start)}, ${timeFmt.format(start)} – ${dayFmt.format(end)}, ${timeFmt.format(end)}`;
+}
+
 function roleLabel(role?: string | null) {
   return ({ owner: "Propietario", editor: "Editor", contributor: "Colaborador", viewer: "Invitado" } as Record<string, string>)[role ?? ""] ?? "Miembro";
 }
@@ -813,32 +830,55 @@ export default function App() {
 
       {tab === "memories" && <div className="functional-tab-content" id="panel-memories" role="tabpanel" aria-labelledby="tab-memories" tabIndex={0}>
         <div className="functional-section-heading workspace-section-heading"><div><h2>Los recuerdos del grupo</h2><p>{isLiveWorkspace ? "Solo fotos tomadas en vivo desde la cámara durante el evento." : "Fotos, videos, voces y notas compartidas."}{!workspace.settings.showDates && " Las fechas se mantienen privadas."}</p></div><span>{workspaceData.assets.length} {workspaceData.assets.length === 1 ? "aporte" : "aportes"}</span></div>
-        {canContribute && workspace.status === "collecting" && <div className="functional-upload-panel">
+        {canContribute && workspace.status === "collecting" && <div className={`functional-upload-panel ${isLiveWorkspace ? "is-live-panel" : ""}`}>
           {!isLiveWorkspace && <label className="field"><span>Contexto opcional para tus próximos archivos</span><input value={assetNote} onChange={(event) => setAssetNote(event.target.value)} maxLength={1000} placeholder="¿Qué estaba pasando en este momento?" /></label>}
           {isLiveWorkspace ? (
-            <div className="live-upload-cta">
-              <button type="button" className="functional-button functional-button-primary" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}>
-                <Icon name="camera" />
-                {liveWindowState === "before"
-                  ? "Aún no inicia el evento"
-                  : liveWindowState === "after"
-                    ? "Ventana de cámara cerrada"
-                    : remainingLivePhotos === 0
-                      ? "Completaste tus fotos"
-                      : "Abrir cámara en vivo"}
-              </button>
-              {maxLivePhotos !== null && remainingLivePhotos !== null && (
-                <span className="live-quota-pill">{remainingLivePhotos} de {maxLivePhotos} fotos disponibles</span>
-              )}
+            <div className="live-event-panel">
+              <div className="live-event-meta">
+                <span className={`live-status-chip is-${liveWindowState}`}>
+                  <i aria-hidden="true" />
+                  {liveWindowState === "before" ? "Programado" : liveWindowState === "after" ? "Horario finalizado" : "En vivo ahora"}
+                </span>
+                {workspace.settings.eventStartsAt && workspace.settings.eventEndsAt && (
+                  <span className="live-meta-pill">
+                    <Icon name="calendar" />
+                    {formatEventWindow(workspace.settings.eventStartsAt, workspace.settings.eventEndsAt)}
+                  </span>
+                )}
+                {maxLivePhotos !== null && remainingLivePhotos !== null && (
+                  <span className="live-meta-pill">
+                    <Icon name="camera" />
+                    {remainingLivePhotos} de {maxLivePhotos} fotos disponibles
+                  </span>
+                )}
+              </div>
+              <div className="live-event-body">
+                <div>
+                  <h3>Captura recuerdos al instante</h3>
+                  <p>Solo fotos tomadas con tu cámara (sin galería), con autoenfoque y retoque natural asistido por IA.</p>
+                </div>
+                <button type="button" className="functional-button functional-button-primary live-open-camera-btn" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}>
+                  <Icon name="camera" />
+                  {liveWindowState === "before"
+                    ? "Aún no inicia"
+                    : liveWindowState === "after"
+                      ? "Ventana cerrada"
+                      : remainingLivePhotos === 0
+                        ? "Límite completado"
+                        : "Abrir cámara en vivo"}
+                </button>
+              </div>
             </div>
           ) : (
-            <AssetFilePicker busy={busy} onFiles={uploadFiles}>Seleccionar fotos, videos o audios desde mi dispositivo</AssetFilePicker>
+            <>
+              <AssetFilePicker busy={busy} onFiles={uploadFiles}>Seleccionar fotos, videos o audios desde mi dispositivo</AssetFilePicker>
+              <ValidatedForm className="functional-note-form" onSubmit={submitNote}><textarea aria-label="Nota para el grupo" required rows={2} maxLength={10000} value={noteText} onChange={(event) => setNoteText(event.target.value)} placeholder="Escribe una nota para que no se pierda la historia." /><button className="functional-button functional-button-light" disabled={busy || !noteText.trim()}>Agregar nota</button></ValidatedForm>
+              <small>Fotos JPG, PNG o WebP (máx. 25 MB); videos MP4, MOV o WebM (máx. 500 MB). También puedes agregar audios y notas.</small>
+            </>
           )}
-          {!isLiveWorkspace && <ValidatedForm className="functional-note-form" onSubmit={submitNote}><textarea aria-label="Nota para el grupo" required rows={2} maxLength={10000} value={noteText} onChange={(event) => setNoteText(event.target.value)} placeholder="Escribe una nota para que no se pierda la historia." /><button className="functional-button functional-button-light" disabled={busy || !noteText.trim()}>Agregar nota</button></ValidatedForm>}
-          <small>{isLiveWorkspace ? `Evento en vivo: solo fotos capturadas con la cámara al momento (sin galería).${workspace.settings.eventStartsAt && workspace.settings.eventEndsAt ? ` Horario: ${formatDate(workspace.settings.eventStartsAt)} — ${formatDate(workspace.settings.eventEndsAt)}.` : ""}` : "Fotos JPG, PNG o WebP (máx. 25 MB); videos MP4, MOV o WebM (máx. 500 MB). También puedes agregar audios y notas."}</small>
         </div>}
         {workspaceData.assets.length > 0 && <label className="functional-search"><Icon name="images" /><input value={assetSearch} onChange={(event) => setAssetSearch(event.target.value)} aria-label="Buscar recuerdos por nombre o contexto" placeholder="Buscar recuerdos por nombre o contexto…" /></label>}
-        {filteredAssets.length === 0 ? <div className="functional-empty-card"><Icon name={isLiveWorkspace ? "camera" : "images"} /><h3>{workspaceData.assets.length ? "No encontramos recuerdos" : "Todavía no hay recuerdos"}</h3><p>{workspaceData.assets.length ? "Prueba con otra búsqueda." : canContribute && workspace.status === "collecting" ? (isLiveWorkspace ? "Abre la cámara para capturar la primera foto en vivo de este evento." : "Selecciona fotos o videos desde tu dispositivo para iniciar la historia del grupo.") : "Los recuerdos aparecerán aquí cuando alguien los aporte."}</p>{!workspaceData.assets.length && canContribute && workspace.status === "collecting" && (isLiveWorkspace ? <button type="button" className="functional-button functional-button-primary" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}><Icon name="camera" /> Abrir cámara en vivo</button> : <AssetFilePicker busy={busy} onFiles={uploadFiles}>Elegir archivos</AssetFilePicker>)}</div> :
+        {filteredAssets.length === 0 ? <div className={`functional-empty-card ${isLiveWorkspace ? "is-live-empty" : ""}`}><span className={isLiveWorkspace ? "live-empty-badge" : "empty-default-icon"}><Icon name={isLiveWorkspace ? "camera" : "images"} /></span><h3>{workspaceData.assets.length ? "No encontramos recuerdos" : "Todavía no hay recuerdos"}</h3><p>{workspaceData.assets.length ? "Prueba con otra búsqueda." : canContribute && workspace.status === "collecting" ? (isLiveWorkspace ? "Abre la cámara en vivo para capturar la primera foto de este evento." : "Selecciona fotos o videos desde tu dispositivo para iniciar la historia del grupo.") : "Los recuerdos aparecerán aquí cuando alguien los aporte."}</p>{!workspaceData.assets.length && canContribute && workspace.status === "collecting" && (isLiveWorkspace ? <button type="button" className="functional-button functional-button-primary live-open-camera-btn" disabled={liveCameraDisabled} onClick={() => setCameraOpen(true)}><Icon name="camera" /> Abrir cámara en vivo</button> : <AssetFilePicker busy={busy} onFiles={uploadFiles}>Elegir archivos</AssetFilePicker>)}</div> :
           <AssetGallery assets={filteredAssets} workspaceName={workspace.name} showDates={Boolean(workspace.settings.showDates)} showLocations={Boolean(workspace.settings.showLocations)} canManage={isOwner || workspace.role === "editor"} userId={user?.id} busy={busy} onEdit={(asset) => { setEditingAsset(asset); setEditingContextNote(asset.context_note ?? ""); setEditingDate(asset.captured_at ? new Date(asset.captured_at).toISOString().slice(0, 10) : ""); setEditingLocation(asset.location ?? ""); }} onDelete={(asset) => { void confirmAction({ title: "¿Quitar este recuerdo?", message: "Se quitará del espacio. Si solo quieres dejarlo fuera del montaje, puedes excluirlo desde Revisión.", action: "Quitar recuerdo" }).then((accepted) => { if (accepted) void perform(() => workspaceData.deleteAsset(asset.id), "Recuerdo eliminado."); }); }} />}
         {isOwner && workspace.status === "collecting" && <div className="functional-close-collection"><div><b>¿Ya están todos los aportes?</b><p>{visualMemoryCount < 2 ? `Agrega al menos 2 fotos o videos para preparar una historia y un collage (${visualMemoryCount}/2).` : "Cerrar la recolección inicia el análisis. Después podrás revisar la propuesta antes de aprobarla."}</p></div><button className="functional-button functional-button-primary" disabled={busy || visualMemoryCount < 2 || isJobActive} onClick={() => void startAnalysis()}>Cerrar aportes y analizar</button></div>}
         {canContribute && workspace.status !== "collecting" && <div className="functional-notice"><b>Los aportes están cerrados.</b><p>El propietario puede reabrir la carpeta si faltan recuerdos.</p>{isOwner && workspace.status === "archived" && !isJobActive && <button className="functional-button functional-button-light" onClick={() => void reopenContributions()}>Reabrir aportes</button>}</div>}
@@ -939,6 +979,14 @@ export default function App() {
         remainingPhotos={remainingLivePhotos}
         maxPhotos={maxLivePhotos}
         busy={busy}
+        onRequestAiEnhance={
+          session && workspaceId
+            ? async (thumb) => {
+                const res = await api.enhancePhotoHint(session, workspaceId, thumb);
+                return res.adjustments;
+              }
+            : undefined
+        }
         onUpload={uploadLivePhoto}
         onClose={() => setCameraOpen(false)}
       />
