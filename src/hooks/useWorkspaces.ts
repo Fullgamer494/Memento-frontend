@@ -41,5 +41,11 @@ export function useWorkspaces(session: Session | null) {
     return result.workspaceId;
   }, [session, refresh]);
 
-  return { workspaces, loading, error, refresh, create, acceptInvitation };
+  const remove = useCallback(async (workspaceId: string) => {
+    if (!session) throw new Error("Inicia sesión antes de eliminar un Memento.");
+    await api.deleteWorkspace(session, workspaceId);
+    setWorkspaces((current) => current.filter((item) => item.id !== workspaceId));
+  }, [session]);
+
+  return { workspaces, loading, error, refresh, create, remove, acceptInvitation };
 }

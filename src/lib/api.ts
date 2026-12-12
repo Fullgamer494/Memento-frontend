@@ -100,6 +100,69 @@ export interface StoryPlan {
   [key: string]: unknown;
 }
 
+export interface BespokeSticker {
+  id: string;
+  name: string;
+  label: string;
+  svgMarkup: string;
+  accentColor: string;
+}
+
+export interface ArtDirectionData {
+  style: "scrapbook" | "editorial" | "film35mm" | "poster" | "minimal-grid";
+  displayFont: string;
+  handFont: string;
+  monoFont: string;
+  bodyFont: string;
+  canvasColor: string;
+  inkColor: string;
+  primaryAccent: string;
+  secondaryAccent: string;
+  tertiaryAccent: string;
+  albumSubtitle: string;
+  moodTags: string[];
+  stickerSet: BespokeSticker[];
+  momentNotes: Record<string, string>;
+  captionHighlights: Record<string, string>;
+}
+
+export interface VisualCritiqueData {
+  passed: boolean;
+  score: number;
+  summary: string;
+  highlights: string[];
+  issues: string[];
+  refined: boolean;
+}
+
+export interface TimelineDeliverableData {
+  title: string;
+  tone: Workspace["tone"];
+  workspaceName?: string;
+  workspaceDescription?: string | null;
+  artDirection?: ArtDirectionData | null;
+  visualCritique?: VisualCritiqueData | null;
+  music?: {
+    r2Key?: string | null;
+    durationSeconds?: number | null;
+    brief?: {
+      genre?: string;
+      mood?: string;
+      bpm?: number;
+      instruments?: string[];
+    };
+  } | null;
+  notes?: Array<{ id: string; text: string }>;
+  moments: Array<
+    StoryMoment & {
+      headline?: string | null;
+      handwrittenNote?: string | null;
+      highlightPhrase?: string | null;
+    }
+  >;
+  design: Record<string, unknown>;
+}
+
 export interface Deliverable {
   id: string;
   kind: "video" | "collage" | "timeline" | "cover";
@@ -108,11 +171,22 @@ export interface Deliverable {
   size_bytes: number | null;
   created_at: string;
   url: string | null;
+  metadata?: Record<string, unknown>;
   drive_backup_status?: "not_requested" | "pending" | "succeeded" | "failed";
   drive_backup_error?: string | null;
   downloadUrl?: string | null;
-  timelineData?: { title: string; tone: string; moments: StoryMoment[]; design: Record<string, unknown> } | null;
-  media?: Array<{ id: string; kind: string; mimeType: string; originalName: string | null; url: string }>;
+  timelineData?: TimelineDeliverableData | null;
+  media?: Array<{
+    id: string;
+    kind: string;
+    mimeType: string;
+    originalName: string | null;
+    contextNote?: string | null;
+    url: string;
+  }>;
+  musicUrl?: string | null;
+  voiceoverUrls?: Record<string, string>;
+  relatedDeliverables?: Record<string, { url: string | null; downloadUrl: string | null }>;
 }
 
 export interface Member {
