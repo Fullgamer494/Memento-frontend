@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+output
+skills-candidatas
+fuentes
+scripts
+assets/open-peeps
+assets/openmoji
+.env
+.env.*
+*.log
+*.tsbuildinfo

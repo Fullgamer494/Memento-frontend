@@ -1,6 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 
-const apiBaseUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
+const configuredApiBaseUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
+const apiBaseUrl = configuredApiBaseUrl === "__SAME_ORIGIN__" ? window.location.origin : configuredApiBaseUrl;
 
 export class ApiError extends Error {
   constructor(
