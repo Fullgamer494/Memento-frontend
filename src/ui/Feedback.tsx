@@ -29,9 +29,9 @@ function ToastRegion({ children }: { children: ReactNode }) {
 }
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
-  const foley = useFoley({ muted: true, theme: "soft", volume: .2, hover: false, space: .08 });
-  const [enabled, setEnabled] = useState(() => readPreference("memento-sound", "off") === "on");
+  const [enabled, setEnabled] = useState(() => readPreference("memento-sound-pref", "on") !== "off");
   const [volume, setVolume] = useState(() => { const saved = Number(readPreference("memento-volume", ".2")); return Number.isFinite(saved) ? Math.max(0, Math.min(.6, saved)) : .2; });
+  const foley = useFoley({ muted: !enabled, theme: "soft", volume, hover: false, space: .08 });
   const [notices, setNotices] = useState<Notice[]>([]);
   const [question, setQuestion] = useState<Question | null>(null);
   const answer = useRef<((value: boolean) => void) | null>(null);
@@ -45,7 +45,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
       foley.set({ muted: !enabled || document.hidden, volume, duck: playing ? 0 : 1 });
     };
     sync();
-    try { localStorage.setItem("memento-sound", enabled ? "on" : "off"); localStorage.setItem("memento-volume", String(volume)); } catch { /* Storage is optional. */ }
+    try { localStorage.setItem("memento-volume", String(volume)); } catch { /* Storage is optional. */ }
     document.addEventListener("play", sync, true); document.addEventListener("pause", sync, true); document.addEventListener("ended", sync, true); document.addEventListener("visibilitychange", sync);
     return () => { document.removeEventListener("play", sync, true); document.removeEventListener("pause", sync, true); document.removeEventListener("ended", sync, true); document.removeEventListener("visibilitychange", sync); };
   }, [enabled, volume, foley]);
@@ -72,7 +72,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { answer.current?.(false); }, []);
   const value = useMemo(() => ({ notify, confirmAction }), [notify, confirmAction]);
   return <Feedback.Provider value={value}>{children}
-    <details className="sound-control"><summary aria-label="Ajustes de sonido"><Icon name={enabled ? "volume" : "volume-off"} /><span>Sonidos</span></summary><div className="sound-settings"><label><span>Sonidos de interfaz</span><input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} /></label><label htmlFor="sound-volume">Volumen</label><input id="sound-volume" aria-label="Volumen de los sonidos de interfaz" type="range" min={0} max={.6} step={.05} value={volume} onChange={(event) => setVolume(Number(event.target.value))} /><small>Se silencian mientras reproduces un recuerdo.</small></div></details>
+    <details className="sound-control"><summary aria-label="Ajustes de sonido"><Icon name={enabled ? "volume" : "volume-off"} /><span>Sonidos</span></summary><div className="sound-settings"><label><span>Sonidos de interfaz</span><input type="checkbox" checked={enabled} onChange={(event) => { const next = event.target.checked; setEnabled(next); try { localStorage.setItem("memento-sound-pref", next ? "on" : "off"); } catch { /* Storage is optional. */ } }} /></label><label htmlFor="sound-volume">Volumen</label><input id="sound-volume" aria-label="Volumen de los sonidos de interfaz" type="range" min={0} max={.6} step={.05} value={volume} onChange={(event) => setVolume(Number(event.target.value))} /><small>Se silencian mientras reproduces un recuerdo.</small></div></details>
     <ToastRegion>{notices.map((item) => <ToastCard key={item.id} item={item} dismiss={dismiss} />)}</ToastRegion>
     {question && <Dialog title="confirm-title" onClose={() => respond(false)}><div className="confirm-symbol"><Icon name="images" /></div><h2 id="confirm-title">{question.title}</h2><p>{question.message}</p><div className="confirm-actions"><button type="button" className="functional-button functional-button-light" onClick={() => respond(false)}>Cancelar</button><button type="button" className="functional-button functional-button-primary" onClick={() => respond(true)}>{question.action ?? "Confirmar"}</button></div></Dialog>}
   </Feedback.Provider>;
