@@ -10,13 +10,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .functional-back .ui-icon { width: 18px; height: 18px; flex-basis: 18px; }
 .functional-status::before { content: none; display: none; }
 .functional-status { padding: 3px 0; background: transparent; border: 0; color: var(--muted); border-radius: 0; font-size: 13px; font-weight: 500; }
-.workspace-open { background: var(--info-soft); }
-.workspace-live { background: var(--accent-soft); }
-.workspace-processing { background: var(--warning-soft); }
-.workspace-ready { background: var(--surface); }
-.functional-workspace-card { border-top-width: 2px; transition: transform 180ms, box-shadow 180ms; }
-.functional-workspace-card:hover { transform: translateY(-4px) rotate(-.35deg); box-shadow: 4px 5px 0 var(--ink); }
-.workspace-open-arrow { background: var(--surface); }
+.functional-workspace-card { transition: transform 180ms, box-shadow 180ms; }
+.functional-workspace-card:hover { transform: translateY(-3px); box-shadow: 5px 8px 0 var(--ink); }
 .functional-workspace-tabs button { transition: background-color 160ms,color 160ms, transform 160ms; }
 .functional-workspace-tabs button:active { transform: scale(.96); }
 .functional-workspace-tabs button .ui-icon { display: inline-flex; width: 20px; min-width: 20px; height: 20px; flex: 0 0 20px; border-radius: 0; padding: 0; background: none; color: inherit; }
@@ -38,15 +33,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .memory-loader.is-compact > span { width: 24px; height: 30px; top: 5px; left: 14px; border-radius: 7px; }
 @keyframes memory-loading { 0%,100% { transform: translate(-9px,3px) rotate(-12deg); opacity: .2; } 33% { transform: translate(9px,-4px) rotate(10deg); opacity: 1; } 66% { transform: translate(0,4px) rotate(0); opacity: .6; } }
 .loading-state { display: grid; justify-items: center; align-content: center; min-height: 240px; gap: 16px; color: var(--muted); }
-.functional-job-banner { background: var(--warning-soft); border-color: var(--yellow); }
-.functional-moment-card { border-top: 4px solid var(--yellow); transition: opacity 180ms, background-color 180ms; }
-.functional-moment-card.is-excluded { background: var(--surface-soft); opacity: .65; }
-.functional-output-card { border-radius: 28px; transition: transform 200ms,box-shadow 200ms; }
-.functional-output-card:nth-child(1) { background: var(--info-soft); border-color: var(--cyan); }
-.functional-output-card:nth-child(2) { background: var(--warning-soft); border-color: var(--yellow); }
-.functional-output-card:nth-child(3) { background: var(--accent-soft); border-color: var(--coral); }
-.functional-output-card:hover { transform: translateY(-3px); box-shadow: 3px 4px 0 var(--ink); }
-.functional-output-symbol { color: var(--ink); background: var(--surface); }
 .functional-download { gap: 7px; }
 .functional-preview-card { border-top: 3px solid var(--pink); }
 .functional-profile-card { border-top: 4px solid var(--pink); }

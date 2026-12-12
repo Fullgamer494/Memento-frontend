@@ -7,6 +7,11 @@ import { Icon } from "./ui/Icon";
 import { Dialog } from "./ui/Dialog";
 import { WorkspaceTabs, type WorkspaceTab } from "./ui/WorkspaceTabs";
 import { Dashboard } from "./features/mementos/Dashboard";
+import { DeliverableCards } from "./features/workspace/DeliverableCards";
+import { Curation } from "./features/workspace/Curation";
+import { AssetGallery } from "./features/workspace/AssetGallery";
+import { ActivityPanel } from "./features/workspace/ActivityPanel";
+import { MementoWebStory } from "./features/experience/MementoWebStory";
 import { Landing } from "./features/access/Landing";
 import { AuthScreen } from "./features/access/AuthScreen";
 import { useAuth } from "./auth/AuthProvider";
@@ -32,21 +37,12 @@ function formatDate(value?: string | null) {
   return Number.isNaN(parsed.getTime()) ? "" : new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" }).format(parsed);
 }
 
-function formatBytes(value?: number | null) {
-  if (!value) return "";
-  return value < 1024 * 1024 ? Math.ceil(value / 1024) + " KB" : (value / 1024 / 1024).toFixed(1) + " MB";
-}
-
 function roleLabel(role?: string | null) {
   return ({ owner: "Propietario", editor: "Editor", contributor: "Colaborador", viewer: "Invitado" } as Record<string, string>)[role ?? ""] ?? "Miembro";
 }
 
 function statusLabel(status: Workspace["status"]) {
   return ({ draft: "Borrador", collecting: "Recibiendo recuerdos", processing: "En proceso", ready: "Listo", archived: "Aportes cerrados" })[status];
-}
-
-function processLabel(status: string) {
-  return ({ draft: "Borrador", approved: "Aprobada", rendering: "En generación", completed: "Terminada", superseded: "Reemplazada", queued: "En espera", running: "En proceso", succeeded: "Completado", failed: "Requiere atención", cancelled: "Cancelado" } as Record<string, string>)[status] ?? "En proceso";
 }
 
 function latestDeliverable(items: Deliverable[], kind: Deliverable["kind"]) {
@@ -73,10 +69,14 @@ function AssetFilePicker({ live, busy, onFiles, children }: {
 export default function App() {
   const auth = useAuth();
   const { session, user, profile, loading: authLoading } = auth;
-  const { workspaces, loading: workspacesLoading, error: workspacesError, refresh: refreshWorkspaces, create: createWorkspace, acceptInvitation } = useWorkspaces(session);
+  const { workspaces, loading: workspacesLoading, error: workspacesError, refresh: refreshWorkspaces, create: createWorkspace, remove: removeWorkspace, acceptInvitation } = useWorkspaces(session);
   const [screen, setScreen] = useState<Screen>("landing");
   const [tab, setTab] = useState<WorkspaceTab>("memories");
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
+  const selectedWorkspace = useRef(workspaceId);
+  useEffect(() => { selectedWorkspace.current = workspaceId; }, [workspaceId]);
+  const [deletingWorkspaceId, setDeletingWorkspaceId] = useState<string | null>(null);
+  const deletionPending = useRef(false);
   const workspaceData = useWorkspace(session, workspaceId);
   const workspace = workspaceData.workspace ?? workspaces.find((item) => item.id === workspaceId) ?? null;
   const { notify, confirmAction } = useFeedback();
@@ -114,6 +114,8 @@ export default function App() {
   const [driveStatus, setDriveStatus] = useState<DriveStatus | null>(null);
   const [planDraft, setPlanDraft] = useState<StoryPlan | null>(null);
   const [activeDeliverable, setActiveDeliverable] = useState<Deliverable | null>(null);
+  const [webStoryOpen, setWebStoryOpen] = useState(false);
+  const [loadingWebStory, setLoadingWebStory] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profileAvatar, setProfileAvatar] = useState("");
 
@@ -252,6 +254,35 @@ export default function App() {
     setScreen("workspace");
     setTab(item.status === "ready" ? "outputs" : "memories");
     setError("");
+  }
+
+  async function deleteMemento(item: Workspace) {
+    if (item.role !== "owner" || deletionPending.current) return;
+    deletionPending.current = true;
+    try {
+      const accepted = await confirmAction({
+        title: `¿Eliminar «${item.name}»?`,
+        message: "Se eliminarán este Memento, sus recuerdos y su historia para todo el grupo. Esta acción no se puede deshacer.",
+        action: "Eliminar Memento",
+      });
+      if (!accepted) return;
+      setDeletingWorkspaceId(item.id);
+      setError("");
+      await removeWorkspace(item.id);
+      if (selectedWorkspace.current === item.id) {
+        setWorkspaceId(null);
+        setActiveDeliverable(null);
+        setPlanDraft(null);
+        setTab("memories");
+        setScreen("home");
+      }
+      notify(`«${item.name}» se eliminó.`, "success");
+    } catch (cause) {
+      notify(cause instanceof Error ? cause.message : "No se pudo eliminar el Memento. Inténtalo otra vez.", "error");
+    } finally {
+      setDeletingWorkspaceId(null);
+      deletionPending.current = false;
+    }
   }
 
   async function submitAuth(event: FormEvent) {
@@ -473,7 +504,22 @@ export default function App() {
   const latestVideo = latestDeliverable(workspaceData.deliverables, "video");
   const latestCollage = latestDeliverable(workspaceData.deliverables, "collage");
   const latestTimeline = latestDeliverable(workspaceData.deliverables, "timeline");
+  const latestCover = latestDeliverable(workspaceData.deliverables, "cover");
   const showNav = session && protectedScreen;
+
+  async function openInteractiveWebStory(item: Deliverable) {
+    if (!session || !workspaceId) return;
+    setLoadingWebStory(true);
+    try {
+      const full = await api.deliverable(session, workspaceId, item.id);
+      setActiveDeliverable(full.deliverable);
+      setWebStoryOpen(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo abrir la experiencia interactiva.");
+    } finally {
+      setLoadingWebStory(false);
+    }
+  }
 
   const nav = <aside className="functional-sidebar">
     <button className="functional-sidebar-brand" onClick={() => setScreen("home")}><Brand /></button>
@@ -487,7 +533,7 @@ export default function App() {
   </aside>;
 
   let content: ReactNode = null;
-  if (screen === "home") content = <Dashboard workspaces={workspaces} loading={workspacesLoading} error={workspacesError} name={fullName.split(" ")[0]!} initials={initials} onCreate={() => setScreen("create")} onOpen={openWorkspace} onProfile={() => setScreen("profile")} onRetry={() => void refreshWorkspaces()} />;
+  if (screen === "home") content = <Dashboard workspaces={workspaces} loading={workspacesLoading} error={workspacesError} name={fullName.split(" ")[0]!} initials={initials} deletingId={deletingWorkspaceId} onCreate={() => setScreen("create")} onOpen={openWorkspace} onDelete={(item) => void deleteMemento(item)} onProfile={() => setScreen("profile")} onRetry={() => void refreshWorkspaces()} />;
 
   if (screen === "create") content = <section className="functional-content">
     <button className="functional-back" onClick={() => setScreen("home")}><Icon name="chevron-left" /> Mis Mementos</button>
@@ -512,7 +558,7 @@ export default function App() {
   if (screen === "workspace") content = !workspaceId ? <section className="functional-content"><p>Selecciona un Memento.</p></section> : <section className="functional-content">
     {workspaceData.loading && !workspace ? <div className="loading-state"><MemoryLoader /><p>Cargando tu Memento…</p></div> : workspace ? <>
       <header className="functional-workspace-heading">
-        <div><button className="functional-back" onClick={() => setScreen("home")}><Icon name="chevron-left" /> Todos los Mementos</button><p className="functional-kicker">{workspace.settings.mode === "live" ? "EVENTO EN VIVO" : "CARPETA ABIERTA"} · {roleLabel(workspace.role).toUpperCase()}</p><h1>{workspace.name}</h1><p>{workspace.description || "Los recuerdos reunidos por tu grupo."}</p><span className={"functional-status status-" + workspace.status}>{statusLabel(workspace.status)}</span></div>
+        <div><button className="functional-back" onClick={() => setScreen("home")}><Icon name="chevron-left" /> Todos los Mementos</button><p className="functional-kicker">{workspace.settings.mode === "live" ? "Evento en vivo" : "Carpeta abierta"} · {roleLabel(workspace.role)}</p><h1>{workspace.name}</h1><p>{workspace.description || "Los recuerdos reunidos por tu grupo."}</p><span className={"functional-status status-" + workspace.status}>{statusLabel(workspace.status)}</span></div>
         <div className="functional-heading-actions">{isOwner && <><button className="functional-button functional-button-light" onClick={() => { setModal("invite"); void loadInviteData().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "No se pudo leer el grupo.")); }}>Invitar al grupo</button><button className="functional-button functional-button-light" onClick={() => setTab("activity")}>Google Drive</button></>}{canContribute && workspace.status === "collecting" && <AssetFilePicker live={workspace.settings.mode === "live"} busy={busy} onFiles={uploadFiles}>+ Agregar recuerdos</AssetFilePicker>}</div>
       </header>
       {error && <div className="functional-error-box" role="alert">{error}</div>}
@@ -521,7 +567,7 @@ export default function App() {
       {isJobActive && latestJob && <div className="functional-job-banner" role="status"><MemoryLoader compact /><div><b>{latestJob.status === "queued" ? latestJob.attempt > 0 ? "Preparando otro intento" : "Esperando turno para comenzar" : latestJob.stage === "drive_backup" ? "Respaldando en Google Drive" : latestJob.stage === "render" ? "Generando el video" : latestJob.stage === "delivery" ? "Guardando los entregables" : latestJob.stage === "storyboard" ? "Preparando la propuesta para revisión" : "Analizando los recuerdos"}</b><small>{latestJob.status === "queued" ? latestJob.attempt > 0 ? `Intento ${Math.min(latestJob.attempt + 1, latestJob.max_attempts)} de ${latestJob.max_attempts}. Consulta Proceso para ver el motivo del reintento.` : "La tarea está en cola; el análisis todavía no ha comenzado." : `${latestJob.progress}% · ${workspaceData.events.at(-1)?.message ?? "El estado se actualiza automáticamente."}`}</small><button className="functional-text-button" onClick={() => setTab("activity")}>Ver proceso</button></div></div>}
 
       {tab === "memories" && <div className="functional-tab-content" id="panel-memories" role="tabpanel" aria-labelledby="tab-memories" tabIndex={0}>
-        <div className="functional-section-heading"><div><p className="functional-kicker">APORTES DEL GRUPO</p><h2>Recuerdos</h2></div><span>{workspaceData.assets.length} aportes</span></div>
+        <div className="functional-section-heading workspace-section-heading"><div><h2>Los recuerdos del grupo</h2><p>Fotos, videos, voces y notas compartidas.{!workspace.settings.showDates && " Las fechas se mantienen privadas."}</p></div><span>{workspaceData.assets.length} {workspaceData.assets.length === 1 ? "aporte" : "aportes"}</span></div>
         {canContribute && workspace.status === "collecting" && <div className="functional-upload-panel">
           {workspace.settings.mode !== "live" && <label className="field"><span>Contexto opcional para tus próximos archivos</span><input value={assetNote} onChange={(event) => setAssetNote(event.target.value)} maxLength={1000} placeholder="¿Qué estaba pasando en este momento?" /></label>}
           <AssetFilePicker live={workspace.settings.mode === "live"} busy={busy} onFiles={uploadFiles}>{workspace.settings.mode === "live" ? "Tomar o elegir fotos" : "Seleccionar fotos, videos o audios desde mi dispositivo"}</AssetFilePicker>
@@ -530,51 +576,45 @@ export default function App() {
         </div>}
         {workspaceData.assets.length > 0 && <label className="functional-search"><Icon name="images" /><input value={assetSearch} onChange={(event) => setAssetSearch(event.target.value)} aria-label="Buscar recuerdos por nombre o contexto" placeholder="Buscar recuerdos por nombre o contexto…" /></label>}
         {filteredAssets.length === 0 ? <div className="functional-empty-card"><Icon name="images" /><h3>{workspaceData.assets.length ? "No encontramos recuerdos" : "Todavía no hay recuerdos"}</h3><p>{workspaceData.assets.length ? "Prueba con otra búsqueda." : canContribute && workspace.status === "collecting" ? "Selecciona fotos o videos desde tu dispositivo para iniciar la historia del grupo." : "Los recuerdos aparecerán aquí cuando alguien los aporte."}</p>{!workspaceData.assets.length && canContribute && workspace.status === "collecting" && <AssetFilePicker live={workspace.settings.mode === "live"} busy={busy} onFiles={uploadFiles}>{workspace.settings.mode === "live" ? "Tomar o elegir fotos" : "Elegir archivos"}</AssetFilePicker>}</div> :
-          <div className="functional-asset-list">{filteredAssets.map((asset) => <article className="functional-asset-card" key={asset.id}>
-            {asset.url && asset.kind === "photo" ? <img className="functional-asset-preview" src={asset.url} width={360} height={240} alt={asset.original_name ?? "Foto compartida"} loading="lazy" />
-              : asset.url && asset.kind === "video" ? <video className="functional-asset-preview" src={asset.url} controls playsInline preload="metadata" aria-label={asset.original_name ?? "Video compartido"} />
-                : asset.url && asset.kind === "audio" ? <div className="functional-audio-preview"><audio src={asset.url} controls preload="metadata" aria-label={asset.original_name ?? "Audio compartido"} /></div>
-                  : <div className={"functional-asset-placeholder asset-" + asset.kind}><Icon name={asset.kind === "audio" ? "mic" : asset.kind === "video" ? "film" : "images"} /></div>}
-            <div className="functional-asset-body"><div className="functional-asset-meta"><span>{asset.kind.toUpperCase()} · {formatBytes(asset.size_bytes)}</span><span>{asset.status === "ready" || asset.status === "uploaded" ? "Disponible" : asset.status === "failed" ? "Falló" : "Procesando"}</span></div><h3>{asset.original_name || (asset.kind === "note" ? "Nota del grupo" : "Recuerdo")}</h3>{asset.context_note && <p>{asset.context_note}</p>}<small>{workspace.settings.showDates ? asset.captured_at ? formatDate(asset.captured_at) : "Fecha sin indicar" : "Fecha oculta por privacidad"}</small><div className="functional-asset-actions"><button onClick={() => { setEditingAsset(asset); setEditingContextNote(asset.context_note ?? ""); setEditingDate(asset.captured_at ? new Date(asset.captured_at).toISOString().slice(0, 10) : ""); }}>Editar contexto</button>{(isOwner || workspace.role === "editor" || asset.uploaded_by === user?.id) && <button onClick={() => { void confirmAction({ title: "¿Quitar este recuerdo?", message: "Se quitará del espacio. Si solo quieres dejarlo fuera del montaje, puedes excluirlo desde Revisión.", action: "Quitar recuerdo" }).then((accepted) => { if (accepted) void perform(() => workspaceData.deleteAsset(asset.id), "Recuerdo eliminado."); }); }}>Quitar</button>}<span className={"functional-backup backup-" + (asset.drive_backup_status ?? "not_requested")}>{asset.drive_backup_status === "succeeded" ? "Drive · respaldado" : asset.drive_backup_status === "pending" ? "Drive · pendiente" : asset.drive_backup_status === "failed" ? "Drive · requiere reintento" : ""}</span></div></div>
-          </article>)}</div>}
+          <AssetGallery assets={filteredAssets} showDates={Boolean(workspace.settings.showDates)} canManage={isOwner || workspace.role === "editor"} userId={user?.id} busy={busy} onEdit={(asset) => { setEditingAsset(asset); setEditingContextNote(asset.context_note ?? ""); setEditingDate(asset.captured_at ? new Date(asset.captured_at).toISOString().slice(0, 10) : ""); }} onDelete={(asset) => { void confirmAction({ title: "¿Quitar este recuerdo?", message: "Se quitará del espacio. Si solo quieres dejarlo fuera del montaje, puedes excluirlo desde Revisión.", action: "Quitar recuerdo" }).then((accepted) => { if (accepted) void perform(() => workspaceData.deleteAsset(asset.id), "Recuerdo eliminado."); }); }} />}
         {isOwner && workspace.status === "collecting" && <div className="functional-close-collection"><div><b>¿Ya están todos los aportes?</b><p>{visualMemoryCount < 2 ? `Agrega al menos 2 fotos o videos para preparar una historia y un collage (${visualMemoryCount}/2).` : "Cerrar la recolección inicia el análisis. Después podrás revisar la propuesta antes de aprobarla."}</p></div><button className="functional-button functional-button-primary" disabled={busy || visualMemoryCount < 2 || isJobActive} onClick={() => void startAnalysis()}>Cerrar aportes y analizar</button></div>}
         {canContribute && workspace.status !== "collecting" && <div className="functional-notice"><b>Los aportes están cerrados.</b><p>El propietario puede reabrir la carpeta si faltan recuerdos.</p>{isOwner && workspace.status === "archived" && !isJobActive && <button className="functional-button functional-button-light" onClick={() => void reopenContributions()}>Reabrir aportes</button>}</div>}
       </div>}
 
       {tab === "curation" && <div className="functional-tab-content" id="panel-curation" role="tabpanel" aria-labelledby="tab-curation" tabIndex={0}>
-        {!canCurate ? <div className="functional-empty-card"><h3>La revisión es privada</h3><p>Solo el propietario y los editores pueden revisar la propuesta.</p></div> : !planDraft ? <div className="functional-empty-card">{isJobActive ? <MemoryLoader compact /> : <Icon name="images" />}<h3>{isJobActive ? "Estamos preparando la propuesta" : workspace.status === "collecting" ? "Primero, los recuerdos del grupo" : "Todavía no hay una propuesta"}</h3><p>{isJobActive ? "Aparecerá aquí al terminar. Puedes seguir el avance en Proceso." : workspace.status === "collecting" ? "Al cerrar los aportes, se analizarán los recuerdos para preparar una historia que puedas revisar." : "Consulta Proceso para revisar el análisis y sus posibles errores."}</p></div> : <div className="functional-curation">
-          <div className="functional-section-heading"><div><p className="functional-kicker">REVISIÓN PRIVADA · {processLabel(planDraft.status)}</p><h2>Ajusta la historia antes de aprobarla</h2></div><span>{planDraft.moments.length} capítulos</span></div>
-          <Field label="Título de la historia"><input value={planDraft.title} maxLength={200} onChange={(event) => setPlanDraft((current) => current ? { ...current, title: event.target.value } : current)} disabled={planDraft.status !== "draft"} /></Field>
-        <div className="functional-moment-list">{planDraft.moments.map((moment, index) => <article className={"functional-moment-card " + (moment.excluded ? "is-excluded" : "")} key={moment.id}>
-            <header><span>CAPÍTULO {String(index + 1).padStart(2, "0")}</span><div><button aria-label="Mover capítulo arriba" disabled={index === 0 || planDraft.status !== "draft"} onClick={() => moveMoment(index, -1)}><Icon name="chevron-up" /></button><button aria-label="Mover capítulo abajo" disabled={index === planDraft.moments.length - 1 || planDraft.status !== "draft"} onClick={() => moveMoment(index, 1)}><Icon name="chevron-down" /></button></div></header>
-            <div className="functional-moment-media">{(moment.mediaIds ?? []).map((id) => workspaceData.assets.find((asset) => asset.id === id)).filter((asset): asset is Asset => Boolean(asset)).map((asset) => asset.kind === "photo" && asset.url ? <img key={asset.id} src={asset.url} alt={asset.original_name ?? "Foto del capítulo"} loading="lazy" /> : <span key={asset.id} className={"asset-" + asset.kind}>{asset.kind === "video" ? "▶ Video" : asset.kind === "audio" ? "♫ Audio" : "Nota"}</span>)}</div>
-            <Field label="Título"><input value={moment.title} maxLength={200} disabled={planDraft.status !== "draft"} onChange={(event) => updateMoment(index, { title: event.target.value })} /></Field>
-            <Field label="Narración"><textarea rows={3} value={moment.narration} maxLength={1000} disabled={planDraft.status !== "draft"} onChange={(event) => updateMoment(index, { narration: event.target.value })} /></Field>
-            <div className="functional-moment-bottom"><span>{moment.mediaIds?.length ?? 0} recuerdos vinculados{moment.uncertainFields?.length ? " · Datos por confirmar" : ""}</span><label><input type="checkbox" checked={!moment.excluded} disabled={planDraft.status !== "draft"} onChange={(event) => updateMoment(index, { excluded: !event.target.checked })} /> Incluir en la historia</label></div>
-          </article>)}</div>
-          <div className="functional-curation-actions">{planDraft.status === "draft" && selectedVisualMemoryCount < 2 && <p className="functional-error">Incluye al menos 2 fotos o videos disponibles en la historia.</p>}{planDraft.status === "draft" ? <><button className="functional-button functional-button-light" disabled={busy} onClick={() => void savePlan()}>Guardar revisión</button>{isOwner && <button className="functional-button functional-button-primary" disabled={busy || planDraft.moments.every((moment) => moment.excluded) || selectedVisualMemoryCount < 2} onClick={() => void approvePlan()}>Aprobar y generar</button>}</> : <div className="functional-notice"><b>{planDraft.status === "superseded" ? "Esta propuesta fue reemplazada." : "Esta historia ya fue aprobada."}</b><p>La edición se cerró para proteger la versión enviada a render.</p></div>}</div>
-        </div>}
+        {!canCurate ? <div className="functional-empty-card"><h3>La revisión es privada</h3><p>Solo el propietario y los editores pueden revisar la propuesta.</p></div> : !planDraft ? <div className="functional-empty-card">{isJobActive ? <MemoryLoader compact /> : <Icon name="images" />}<h3>{isJobActive ? "Estamos preparando la propuesta" : workspace.status === "collecting" ? "Primero, los recuerdos del grupo" : "Todavía no hay una propuesta"}</h3><p>{isJobActive ? "Aparecerá aquí al terminar. Puedes seguir el avance en Proceso." : workspace.status === "collecting" ? "Al cerrar los aportes, se analizarán los recuerdos para preparar una historia que puedas revisar." : "Consulta Proceso para revisar el análisis y sus posibles errores."}</p></div> : <Curation plan={planDraft} assets={workspaceData.assets} busy={busy} isOwner={isOwner} selectedVisualCount={selectedVisualMemoryCount} onTitle={(title) => setPlanDraft((current) => current ? { ...current, title } : current)} onUpdate={updateMoment} onMove={moveMoment} onSave={() => void savePlan()} onApprove={() => void approvePlan()} />}
       </div>}
 
       {tab === "outputs" && <div className="functional-tab-content" id="panel-outputs" role="tabpanel" aria-labelledby="tab-outputs" tabIndex={0}>
-        <div className="functional-section-heading"><div><p className="functional-kicker">LA HISTORIA DEL GRUPO</p><h2>Entregables</h2></div><span>{workspace.status === "ready" ? "Listos para ver" : "Aparecerán después de la aprobación"}</span></div>
-        {[latestTimeline, latestCollage, latestVideo].every((item) => !item) ? <div className="functional-empty-card"><Icon name="sparkles" /><h3>Tu historia final aparecerá aquí</h3><p>Al aprobar la propuesta, Memento generará la Timeline, el collage y el video.</p>{planDraft?.status === "draft" && canCurate && <button className="functional-button functional-button-primary" onClick={() => setTab("curation")}>Ir a revisión</button>}</div> : <>
-          <div className="functional-output-grid">{([
-            ["timeline", "Timeline interactiva", latestTimeline],
-            ["collage", "Collage", latestCollage],
-            ["video", "Video MP4", latestVideo],
-          ] as Array<[string, string, Deliverable | null]>).map(([key, label, item]) => <article className="functional-output-card" key={key}><span className="functional-output-symbol"><Icon name={key === "timeline" ? "images" : key === "collage" ? "image-plus" : "film"} /></span><small>{item ? "VERSIÓN " + item.version : "PENDIENTE"}</small><h3>{label}</h3><p>{item?.status === "ready" ? "Listo para visualizar y descargar." : item ? "Se está preparando." : "Se generará con los demás entregables."}</p>{item?.status === "ready" && <button className="functional-button functional-button-light" onClick={() => { setActiveDeliverable(item); setTab("outputs"); }}>Ver {key === "video" ? "video" : key === "collage" ? "collage" : "timeline"} <Icon name="chevron-right" /></button>}{item?.drive_backup_status && <span className={"functional-backup backup-" + item.drive_backup_status}>Drive · {item.drive_backup_status === "succeeded" ? "respaldado" : item.drive_backup_status === "pending" ? "pendiente" : item.drive_backup_status === "failed" ? "falló" : "sin respaldo"}</span>}</article>)}</div>
-          {activeDeliverable?.kind === "video" && <section className="functional-preview-card"><div className="functional-preview-heading"><div><p className="functional-kicker">REPRODUCCIÓN</p><h3>Video MP4</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <video className="functional-video" src={activeDeliverable.url} controls playsInline />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar video MP4 <Icon name="chevron-down" /></a>}</section>}
-          {activeDeliverable?.kind === "collage" && <section className="functional-preview-card"><div className="functional-preview-heading"><div><p className="functional-kicker">COMPOSICIÓN DEL GRUPO</p><h3>Collage · SVG de alta resolución</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <img className="functional-collage" src={activeDeliverable.url} alt={"Collage de " + workspace.name} />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar collage SVG <Icon name="chevron-down" /></a>}</section>}
-          {activeDeliverable?.kind === "timeline" && <section className="functional-preview-card"><div className="functional-preview-heading"><div><p className="functional-kicker">HISTORIA INTERACTIVA</p><h3>{activeDeliverable.timelineData?.title ?? "Timeline"}</h3></div><div><a className="functional-download" href={activeDeliverable.downloadUrl ?? activeDeliverable.url ?? undefined}>Descargar JSON <Icon name="chevron-down" /></a><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div></div>{activeDeliverable.timelineData?.moments?.length ? <div className="functional-timeline">{activeDeliverable.timelineData.moments.map((moment, index) => <article key={moment.id}><span className="functional-timeline-index">{String(index + 1).padStart(2, "0")}</span><div><small>{moment.startsAt ? formatDate(moment.startsAt) : "CAPÍTULO"}</small><h4>{moment.title}</h4><p>{moment.narration}</p><div className="functional-media-strip">{(moment.mediaIds ?? []).map((id) => activeDeliverable.media?.find((asset) => asset.id === id)).filter((asset): asset is NonNullable<typeof asset> => Boolean(asset)).map((asset) => asset.kind === "photo" ? <img key={asset.id} src={asset.url} alt={asset.originalName ?? ""} loading="lazy" /> : asset.kind === "video" ? <video key={asset.id} src={asset.url} controls /> : asset.kind === "audio" ? <audio key={asset.id} src={asset.url} controls /> : <span key={asset.id}>{asset.originalName}</span>)}</div></div></article>)}</div> : <p className="functional-notice">No se pudo cargar el contenido de la Timeline. Descarga el archivo JSON para consultar la historia.</p>}</section>}
+        <div className="functional-section-heading deliverables-heading"><div><h2>Tu historia final</h2><p>Entra a la web interactiva, disfruta el video o descarga el póster y portada LP.</p></div><span>{workspace.status === "ready" ? "Kit completo listo" : "Los formatos aparecerán al terminar"}</span></div>
+        {[latestTimeline, latestCollage, latestVideo, latestCover].every((item) => !item) ? <div className="functional-empty-card"><Icon name="sparkles" /><h3>Tu historia final aparecerá aquí</h3><p>Al aprobar la propuesta, los agentes crearán tu web interactiva con parallax y sonidos, el póster editorial, la portada LP y el video.</p>{planDraft?.status === "draft" && canCurate && <button className="functional-button functional-button-primary" onClick={() => setTab("curation")}>Ir a revisión</button>}</div> : <>
+          {latestTimeline?.status === "ready" && (
+            <section className="functional-web-hero-banner">
+              <div>
+                <p className="functional-kicker">WEB INTERACTIVA GENERADA POR IA</p>
+                <h3>Recorre esta historia con parallax, música original, sonidos y stickers</h3>
+                <p>Entra al micrositio propio de este Memento con modo Revista Parallax, modo Wrapped, narración en voz y vinilo interactivo.</p>
+              </div>
+              <button
+                type="button"
+                className="functional-button functional-button-primary"
+                disabled={loadingWebStory}
+                onClick={() => void openInteractiveWebStory(latestTimeline)}
+              >
+                <Icon name="sparkles" />
+                {loadingWebStory ? "Abriendo experiencia…" : "Entrar a la web interactiva"}
+              </button>
+            </section>
+          )}
+          <DeliverableCards items={{ timeline: latestTimeline, video: latestVideo, collage: latestCollage, cover: latestCover }} activeId={activeDeliverable?.id} onOpen={(item) => { if (item.kind === "timeline") { void openInteractiveWebStory(item); } else { setActiveDeliverable(item); setTab("outputs"); } }} />
+          {activeDeliverable?.kind === "video" && !webStoryOpen && <section className="functional-preview-card" id="deliverable-preview"><div className="functional-preview-heading"><div><p className="functional-kicker">VIDEO EDITORIAL SIN MARCA DE AGUA</p><h3>Tu video MP4</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <video className="functional-video" src={activeDeliverable.url} controls playsInline />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar video MP4 <Icon name="chevron-down" /></a>}</section>}
+          {activeDeliverable?.kind === "collage" && !webStoryOpen && <section className="functional-preview-card" id="deliverable-preview"><div className="functional-preview-heading"><div><p className="functional-kicker">PÓSTER EDITORIAL · VERIFICADO POR CRÍTICO VISUAL</p><h3>Tu póster collage</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <img className="functional-collage functional-collage-light" src={activeDeliverable.url} alt={"Collage de " + workspace.name} />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar póster SVG <Icon name="chevron-down" /></a>}</section>}
+          {activeDeliverable?.kind === "cover" && !webStoryOpen && <section className="functional-preview-card" id="deliverable-preview"><div className="functional-preview-heading"><div><p className="functional-kicker">ARTE DE COLECCIÓN · SOUNDTRACK ORIGINAL</p><h3>Portada de álbum LP</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <img className="functional-collage" src={activeDeliverable.url} alt={"Portada LP de " + workspace.name} />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar portada LP SVG <Icon name="chevron-down" /></a>}</section>}
         </>}
       </div>}
 
       {tab === "activity" && <div className="functional-tab-content" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" tabIndex={0}>
-        <div className="functional-section-heading"><div><p className="functional-kicker">ESTADO EN TIEMPO REAL</p><h2>Actividad y procesos</h2></div>{latestJob && <span>{processLabel(latestJob.status)}</span>}</div>
-        {latestJob ? <article className="functional-job-card"><div className="functional-job-row"><b>{latestJob.stage === "analysis" ? "Análisis de recuerdos" : latestJob.stage === "storyboard" ? "Propuesta de historia" : latestJob.stage === "render" ? "Generación de entregables" : latestJob.stage === "drive_backup" ? "Respaldo en Drive" : "Proceso"}</b><span>{processLabel(latestJob.status)} · {latestJob.progress}%</span></div><div className="functional-progress"><i style={{ width: Math.max(0, Math.min(100, latestJob.progress)) + "%" }} /></div>{latestJob.error && <p className="functional-error">{latestJob.error}</p>}{workspaceData.events.length > 0 && <ol className="functional-event-list">{workspaceData.events.map((event) => <li key={event.id}><span>{formatDate(event.created_at)}</span><b>{event.agent}</b><p>{event.message}</p></li>)}</ol>}</article> : <div className="functional-empty-card"><h3>Aún no hay procesos</h3><p>El análisis comenzará cuando el propietario cierre los aportes.</p></div>}
-        {latestJob?.status === "failed" && isOwner && <button className="functional-button functional-button-light" onClick={() => latestJob.stage === "drive_backup" ? void perform(() => api.startDriveBackup(session!, workspace.id), "Reintento de Drive en cola.") : (latestJob.stage === "render" || latestJob.stage === "delivery") && planDraft?.status === "approved" ? void perform(() => workspaceData.startJob("render"), "Nuevo intento de generación en cola.") : void perform(() => workspaceData.startJob("analysis"), "Nuevo análisis en cola.")}>{latestJob.stage === "drive_backup" ? "Reintentar respaldo Drive" : latestJob.stage === "render" || latestJob.stage === "delivery" ? "Reintentar generación" : "Reintentar análisis"}</button>}
-        {isOwner && <section className="functional-drive-panel"><div><p className="functional-kicker">COPIA DE SEGURIDAD</p><h3>Google Drive</h3><p>{driveStatus?.connected ? "Conectado a " + (driveStatus.accountEmail ?? "tu cuenta") : driveStatus?.configured ? "Guarda una copia de los recuerdos y entregables." : "El respaldo en Google Drive todavía no está disponible."}</p>{driveStatus?.connected && driveStatus.folderUrl && <a href={driveStatus.folderUrl} target="_blank" rel="noreferrer">Abrir carpeta de Drive <Icon name="chevron-right" /></a>}{driveStatus?.connected && <small>{driveStatus.backup.succeeded} respaldados · {driveStatus.backup.pending} pendientes · {driveStatus.backup.failed} con error</small>}</div><div className="functional-drive-actions">{driveStatus?.connected ? <><button className="functional-button functional-button-light" disabled={busy || isJobActive} onClick={() => void perform(async () => { await api.startDriveBackup(session!, workspace.id); await workspaceData.refresh(true); }, "Respaldo de Drive en cola.")}>Respaldar ahora</button><button className="functional-text-button" disabled={busy} onClick={() => void perform(async () => { await api.disconnectDrive(session!, workspace.id); setDriveStatus(null); }, "Drive desconectado.")}>Desconectar</button></> : <button className="functional-button functional-button-primary" disabled={busy || driveStatus?.configured === false} onClick={() => void openDrive()}>Conectar Google Drive</button>}</div></section>}
+        <ActivityPanel job={latestJob} events={workspaceData.events} drive={driveStatus} isOwner={isOwner} busy={busy} isJobActive={isJobActive} onConnect={() => void openDrive()} onBackup={() => void perform(async () => { await api.startDriveBackup(session!, workspace.id); await workspaceData.refresh(true); }, "Respaldo de Drive en cola.")} onDisconnect={() => void perform(async () => { await api.disconnectDrive(session!, workspace.id); setDriveStatus(null); }, "Drive desconectado.")} onRetry={() => { if (!latestJob) return; if (latestJob.stage === "drive_backup") void perform(() => api.startDriveBackup(session!, workspace.id), "Reintento de Drive en cola."); else if ((latestJob.stage === "render" || latestJob.stage === "delivery") && planDraft?.status === "approved") void perform(() => workspaceData.startJob("render"), "Nuevo intento de generación en cola."); else void perform(() => workspaceData.startJob("analysis"), "Nuevo análisis en cola."); }} />
       </div>}
     </> : <div className="functional-empty-card"><h3>No se pudo abrir el espacio</h3><p>{workspaceData.error ?? "Puede que ya no tengas acceso a este Memento."}</p><button className="functional-button functional-button-light" onClick={() => { setWorkspaceId(null); setScreen("home"); void refreshWorkspaces(); }}>Volver a mis Mementos</button></div>}
   </section>;
@@ -595,6 +635,13 @@ export default function App() {
       <div className="functional-modal-section"><h3>Invitaciones</h3>{invitations.filter((invitation) => invitation.status === "pending").length === 0 ? <p>No hay invitaciones pendientes.</p> : invitations.filter((invitation) => invitation.status === "pending").map((invitation) => <div className="functional-invitation-row" key={invitation.id}><span><b>{invitation.email ?? "Enlace abierto"}</b><small>{roleLabel(invitation.role)} · vence {formatDate(invitation.expires_at)}</small></span><button onClick={() => void confirmAction({ title: "¿Revocar esta invitación?", message: "Este enlace dejará de permitir el acceso al Memento.", action: "Revocar enlace" }).then((yes) => { if (yes) void perform(async () => { await api.revokeInvitation(session!, invitation.id); await loadInviteData(); }, "Invitación revocada."); })}>Revocar</button></div>)}</div>
     {error && <p className="functional-error" role="alert">{error}</p>}</Dialog>}
     {editingAsset && <Dialog title="asset-edit-title" onClose={() => setEditingAsset(null)}><button className="functional-icon-button functional-modal-close" onClick={() => setEditingAsset(null)} aria-label="Cerrar"><Icon name="close" /></button><p className="functional-kicker">CONTEXTO DEL RECUERDO</p><h2 id="asset-edit-title">Completa este momento</h2><ValidatedForm className="functional-form" onSubmit={(event) => { event.preventDefault(); if (!editingAsset) return; void perform(async () => { await api.updateAsset(session!, workspaceId!, editingAsset.id, { ...(workspace?.settings.mode === "live" ? {} : { contextNote: editingContextNote.trim() || null }), capturedAt: editingDate ? new Date(editingDate + "T12:00:00").toISOString() : null }); await workspaceData.refresh(true); setEditingAsset(null); }, "Contexto guardado."); }}>{workspace?.settings.mode !== "live" ? <Field label="Nota o descripción"><textarea rows={4} maxLength={1000} value={editingContextNote} onChange={(event) => setEditingContextNote(event.target.value)} placeholder="¿Quién aparece? ¿Qué pasó?" /></Field> : <p className="functional-notice">En un evento en vivo no se agregan notas de texto.</p>}<Field label="Fecha aproximada"><input type="date" value={editingDate} onChange={(event) => setEditingDate(event.target.value)} /></Field><button className="functional-button functional-button-primary" disabled={busy}>Guardar contexto</button></ValidatedForm>{error && <p className="functional-error" role="alert">{error}</p>}</Dialog>}
+    {webStoryOpen && activeDeliverable?.kind === "timeline" && workspace && (
+      <MementoWebStory
+        deliverable={activeDeliverable}
+        workspace={workspace}
+        onClose={() => setWebStoryOpen(false)}
+      />
+    )}
 
   </div>;
 }

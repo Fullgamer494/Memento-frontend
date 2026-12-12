@@ -9,6 +9,8 @@ import "./styles/product.css";
 import "./styles/components.css";
 import "./styles/public.css";
 import "./styles/experience.css";
+import "./styles/workspace.css";
+import "./styles/web-story.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
