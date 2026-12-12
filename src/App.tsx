@@ -153,6 +153,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const token = params.get("token");
     const driveWorkspace = params.get("workspaceId");
+    const requestedTab = params.get("tab");
     const driveResult = params.get("drive");
     if (token) {
       setInviteToken(token);
@@ -162,7 +163,11 @@ export default function App() {
     if (driveWorkspace) {
       setWorkspaceId(driveWorkspace);
       setScreen("workspace");
-      setTab("memories");
+      const validTab: WorkspaceTab =
+        requestedTab === "curation" || requestedTab === "outputs" || requestedTab === "activity"
+          ? requestedTab
+          : "memories";
+      setTab(validTab);
     }
     if (driveResult === "connected") setToast("Google Drive está conectado. El respaldo inicial ya comenzó.");
     if (driveResult === "error") setToast("No se pudo conectar Google Drive. Revisa los ajustes e inténtalo otra vez.");
@@ -407,7 +412,8 @@ export default function App() {
       setCreatedInviteUrl(result.inviteUrl);
       setInviteEmail("");
       await loadInviteData();
-    }, "Invitación creada.");
+      setToast(result.emailSent ? "Invitación creada y enviada por correo." : "Invitación creada.");
+    });
   }
 
   async function copyInvite() {

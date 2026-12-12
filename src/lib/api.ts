@@ -391,7 +391,7 @@ export const api = {
     session: Session,
     workspaceId: string,
     body: { email?: string; role?: Invitation["role"]; ttlHours?: number },
-  ) => request<{ token: string; inviteUrl: string; role: Invitation["role"]; email: string | null }>(
+  ) => request<{ token: string; inviteUrl: string; role: Invitation["role"]; email: string | null; emailSent?: boolean }>(
     `/workspaces/${workspaceId}/invitations`,
     { method: "POST", session, body },
   ),
