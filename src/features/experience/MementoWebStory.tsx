@@ -5,8 +5,12 @@ import { storySound } from "./sound-fx";
 
 interface Props {
   deliverable: Deliverable;
-  workspace: Workspace;
+  workspace: Pick<Workspace, "id" | "name" | "description" | "tone" | "status">;
   onClose: () => void;
+  publicMode?: boolean;
+  shareUrl?: string | null;
+  canShare?: boolean;
+  onShare?: () => Promise<string | null>;
 }
 
 const FALLBACK_ART: Record<Workspace["tone"], ArtDirectionData> = {
@@ -179,7 +183,15 @@ function formatStoryDate(value?: string | null): string {
     : new Intl.DateTimeFormat("es-MX", { dateStyle: "long" }).format(parsed);
 }
 
-export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
+export function MementoWebStory({
+  deliverable,
+  workspace,
+  onClose,
+  publicMode = false,
+  shareUrl = null,
+  canShare = false,
+  onShare,
+}: Props) {
   const data = deliverable.timelineData;
   const tone = (data?.tone ?? workspace.tone ?? "warm") as Workspace["tone"];
   const art = useMemo<ArtDirectionData>(() => {
@@ -217,6 +229,8 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
   const [poppedSticker, setPoppedSticker] = useState<string | null>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [sharingBusy, setSharingBusy] = useState(false);
   const [speakingMomentId, setSpeakingMomentId] = useState<string | null>(null);
   const [cineIndex, setCineIndex] = useState(0);
   const [cineAutoPlay, setCineAutoPlay] = useState(true);
@@ -366,6 +380,28 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
     window.setTimeout(() => setPoppedSticker((cur) => (cur === id ? null : cur)), 650);
   }
 
+  async function handleShareClick() {
+    if (sharingBusy) return;
+    setSharingBusy(true);
+    try {
+      let url = shareUrl;
+      if (!url && onShare) {
+        url = await onShare();
+      }
+      if (!url) return;
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      }
+      storySound.playSparkle(1.1);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2600);
+    } catch {
+      /* Parent handles toast errors */
+    } finally {
+      setSharingBusy(false);
+    }
+  }
+
   async function exportStandaloneHtml() {
     storySound.playSparkle(1.15);
     const title = data?.title || workspace.name;
@@ -511,7 +547,7 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
               onClose();
             }}
           >
-            <Icon name="chevron-left" />
+            {!publicMode && <Icon name="chevron-left" />}
             <img
               className="ws-brand-mark"
               src="/assets/brand/memento-mark.png"
@@ -519,7 +555,7 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
               height={15}
               alt="Memento"
             />
-            Volver a Memento
+            {publicMode ? "Crear mi Memento" : "Volver a Memento"}
           </button>
         </div>
 
@@ -561,6 +597,17 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
                 <i />
               </span>
               {musicPlaying ? "Pausar música" : "Banda sonora"}
+            </button>
+          )}
+          {(shareUrl || canShare) && (
+            <button
+              className={`ws-pill-btn ${shareCopied ? "is-active" : ""}`}
+              disabled={sharingBusy}
+              onClick={() => void handleShareClick()}
+              title="Copiar enlace público para ver sin iniciar sesión"
+            >
+              <Icon name={shareCopied ? "check" : "link"} />
+              {shareCopied ? "Enlace copiado" : sharingBusy ? "Preparando…" : "Compartir"}
             </button>
           )}
           <button
@@ -848,6 +895,11 @@ export function MementoWebStory({ deliverable, workspace, onClose }: Props) {
                     <a className="ws-kit-link" href={deliverable.relatedDeliverables.cover.downloadUrl}>
                       Descargar Portada LP
                     </a>
+                  )}
+                  {(shareUrl || canShare) && (
+                    <button type="button" className="ws-kit-link" disabled={sharingBusy} onClick={() => void handleShareClick()}>
+                      {shareCopied ? "Enlace público copiado" : "Compartir enlace público"}
+                    </button>
                   )}
                   <button type="button" className="ws-kit-link" onClick={() => void exportStandaloneHtml()}>
                     Exportar esta web (.html)

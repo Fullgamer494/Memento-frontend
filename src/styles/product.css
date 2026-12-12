@@ -298,6 +298,14 @@ body:has(.functional-app) { background: var(--surface-soft); }
 .functional-web-hero-banner h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; }
 .functional-web-hero-banner p:not(.functional-kicker) { margin: 0; max-width: 600px; color: rgba(255, 255, 255, 0.8); font-size: 13px; line-height: 1.55; }
 .functional-web-hero-banner .functional-button-primary { flex: 0 0 auto; background: var(--yellow); color: var(--ink); font-weight: 800; }
+.functional-web-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 0 0 auto; }
+.functional-web-hero-banner .functional-button-ghost { border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #ffffff; font-weight: 700; }
+.functional-web-hero-banner .functional-button-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+.functional-public-share-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.functional-public-share-info { display: grid; gap: 3px; min-width: 0; }
+.functional-public-share-info b { font-size: 13px; color: var(--ink); }
+.functional-public-share-info a { font-size: 13px; color: var(--accent-text); text-decoration: underline; overflow-wrap: anywhere; }
+.functional-public-share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .functional-output-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .functional-collage-light { background: var(--surface-soft); border: 1px solid var(--border); }
 

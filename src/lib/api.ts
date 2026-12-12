@@ -214,6 +214,16 @@ export interface DriveStatus {
   backup: { total: number; succeeded: number; pending: number; failed: number };
 }
 
+export interface ShareStatus {
+  enabled: boolean;
+  shareUrl: string | null;
+}
+
+export interface PublicStoryResponse {
+  workspace: Pick<Workspace, "id" | "name" | "description" | "tone" | "status">;
+  deliverable: Deliverable;
+}
+
 export interface Profile {
   user_id: string;
   display_name: string | null;
@@ -407,4 +417,12 @@ export const api = {
     request<void>(`/workspaces/${workspaceId}/drive`, { method: "DELETE", session }),
   startDriveBackup: (session: Session, workspaceId: string) =>
     request<{ job: Job }>(`/workspaces/${workspaceId}/drive/backup`, { method: "POST", session, body: {} }),
+  shareStatus: (session: Session, workspaceId: string) =>
+    request<ShareStatus>(`/workspaces/${workspaceId}/share`, { session }),
+  enablePublicShare: (session: Session, workspaceId: string, regenerate = false) =>
+    request<ShareStatus>(`/workspaces/${workspaceId}/share`, { method: "POST", session, body: regenerate ? { regenerate: true } : {} }),
+  disablePublicShare: (session: Session, workspaceId: string) =>
+    request<ShareStatus>(`/workspaces/${workspaceId}/share`, { method: "DELETE", session }),
+  publicStory: (token: string) =>
+    request<PublicStoryResponse>(`/public/stories/${encodeURIComponent(token)}`),
 };

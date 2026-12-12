@@ -18,7 +18,7 @@ import { useAuth } from "./auth/AuthProvider";
 import { useWorkspace } from "./hooks/useWorkspace";
 import { useWorkspaces } from "./hooks/useWorkspaces";
 import { currentJob } from "./lib/workspace-sections";
-import { api, type Asset, type Deliverable, type DriveStatus, type Invitation, type Member, type StoryMoment, type StoryPlan, type Workspace } from "./lib/api";
+import { api, type Asset, type Deliverable, type DriveStatus, type Invitation, type Member, type PublicStoryResponse, type ShareStatus, type StoryMoment, type StoryPlan, type Workspace } from "./lib/api";
 
 type Screen = "landing" | "auth" | "home" | "create" | "workspace" | "profile";
 
@@ -67,6 +67,37 @@ function AssetFilePicker({ live, busy, onFiles, children }: {
 }
 
 export default function App() {
+  const publicStoryToken = useMemo(() => {
+    const match = window.location.pathname.match(/^\/s\/([A-Za-z0-9_-]{16,80})\/?$/);
+    return match?.[1] ?? null;
+  }, []);
+  const [publicStory, setPublicStory] = useState<PublicStoryResponse | null>(null);
+  const [publicStoryLoading, setPublicStoryLoading] = useState(Boolean(publicStoryToken));
+  const [publicStoryError, setPublicStoryError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!publicStoryToken) return;
+    let active = true;
+    setPublicStoryLoading(true);
+    setPublicStoryError(null);
+    void api
+      .publicStory(publicStoryToken)
+      .then((res) => {
+        if (!active) return;
+        setPublicStory(res);
+      })
+      .catch((cause) => {
+        if (!active) return;
+        setPublicStoryError(cause instanceof Error ? cause.message : "No se pudo abrir esta historia compartida.");
+      })
+      .finally(() => {
+        if (active) setPublicStoryLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [publicStoryToken]);
+
   const auth = useAuth();
   const { session, user, profile, loading: authLoading } = auth;
   const { workspaces, loading: workspacesLoading, error: workspacesError, refresh: refreshWorkspaces, create: createWorkspace, remove: removeWorkspace, acceptInvitation } = useWorkspaces(session);
@@ -112,6 +143,8 @@ export default function App() {
   const [inviteRole, setInviteRole] = useState<Invitation["role"]>("contributor");
   const [createdInviteUrl, setCreatedInviteUrl] = useState("");
   const [driveStatus, setDriveStatus] = useState<DriveStatus | null>(null);
+  const [shareStatus, setShareStatus] = useState<ShareStatus | null>(null);
+  const [shareBusy, setShareBusy] = useState(false);
   const [planDraft, setPlanDraft] = useState<StoryPlan | null>(null);
   const [activeDeliverable, setActiveDeliverable] = useState<Deliverable | null>(null);
   const [webStoryOpen, setWebStoryOpen] = useState(false);
@@ -494,7 +527,54 @@ export default function App() {
     });
   }
 
+  const latestTimelineId = latestDeliverable(workspaceData.deliverables, "timeline")?.id ?? null;
+  useEffect(() => {
+    if (!session || !workspaceId || !latestTimelineId) {
+      setShareStatus(null);
+      return;
+    }
+    let active = true;
+    void api
+      .shareStatus(session, workspaceId)
+      .then((status) => {
+        if (active) setShareStatus(status);
+      })
+      .catch(() => {
+        if (active) setShareStatus(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [session, workspaceId, latestTimelineId]);
+
   const protectedScreen = screen === "home" || screen === "create" || screen === "workspace" || screen === "profile";
+  if (publicStoryToken) {
+    if (publicStoryLoading) {
+      return <main className="functional-loading"><Brand /><MemoryLoader /><p>Abriendo esta historia de Memento…</p></main>;
+    }
+    if (publicStoryError || !publicStory) {
+      return (
+        <main className="functional-config">
+          <Brand />
+          <h1>Historia no disponible</h1>
+          <p>{publicStoryError ?? "Este enlace compartido ya no está activo o fue desactivado por el propietario."}</p>
+          <button className="functional-button functional-button-primary" onClick={() => window.location.assign("/")}>
+            Ir a Memento
+          </button>
+        </main>
+      );
+    }
+    return (
+      <MementoWebStory
+        deliverable={publicStory.deliverable}
+        workspace={publicStory.workspace}
+        publicMode
+        shareUrl={window.location.href}
+        onClose={() => window.location.assign("/")}
+      />
+    );
+  }
+
   if (authLoading) return <main className="functional-loading"><Brand /><MemoryLoader /><p>Preparando tu espacio…</p></main>;
 
   if (!auth.configured) return <main className="functional-config"><Brand /><h1>Conecta Memento</h1><p>Configura la URL y la clave pública de Supabase, y la URL de la API en el entorno del frontend para iniciar sesión.</p></main>;
@@ -524,6 +604,55 @@ export default function App() {
       setError(cause instanceof Error ? cause.message : "No se pudo abrir la experiencia interactiva.");
     } finally {
       setLoadingWebStory(false);
+    }
+  }
+
+  async function shareWebStory(): Promise<string | null> {
+    if (!session || !workspaceId) return null;
+    setShareBusy(true);
+    setError("");
+    try {
+      let url = shareStatus?.enabled ? shareStatus.shareUrl : null;
+      if (!url) {
+        if (!isOwner) return null;
+        const result = await api.enablePublicShare(session, workspaceId);
+        setShareStatus(result);
+        url = result.shareUrl;
+      }
+      if (url && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        setToast("Enlace público copiado. Cualquiera puede verlo sin iniciar sesión.");
+      } else if (url) {
+        setToast("Enlace público activado.");
+      }
+      return url;
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : "No se pudo crear el enlace público.";
+      setError(message);
+      notify(message, "error");
+      return null;
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  async function disableWebStoryShare() {
+    if (!session || !workspaceId || !isOwner) return;
+    const accepted = await confirmAction({
+      title: "¿Desactivar el enlace público?",
+      message: "Las personas que tenían el enlace dejarán de poder ver esta historia sin iniciar sesión.",
+      action: "Desactivar enlace",
+    });
+    if (!accepted) return;
+    setShareBusy(true);
+    try {
+      const result = await api.disablePublicShare(session, workspaceId);
+      setShareStatus(result);
+      setToast("Enlace público desactivado.");
+    } catch (cause) {
+      notify(cause instanceof Error ? cause.message : "No se pudo desactivar el enlace público.", "error");
+    } finally {
+      setShareBusy(false);
     }
   }
 
@@ -595,22 +724,55 @@ export default function App() {
         <div className="functional-section-heading deliverables-heading"><div><h2>Tu historia final</h2><p>Entra a la web interactiva, disfruta el video o descarga el póster y portada LP.</p></div><span>{workspace.status === "ready" ? "Kit completo listo" : "Los formatos aparecerán al terminar"}</span></div>
         {[latestTimeline, latestCollage, latestVideo, latestCover].every((item) => !item) ? <div className="functional-empty-card"><Icon name="sparkles" /><h3>Tu historia final aparecerá aquí</h3><p>Al aprobar la propuesta, los agentes crearán tu web interactiva con parallax y sonidos, el póster editorial, la portada LP y el video.</p>{planDraft?.status === "draft" && canCurate && <button className="functional-button functional-button-primary" onClick={() => setTab("curation")}>Ir a revisión</button>}</div> : <>
           {latestTimeline?.status === "ready" && (
-            <section className="functional-web-hero-banner">
-              <div>
-                <p className="functional-kicker">WEB INTERACTIVA GENERADA POR IA</p>
-                <h3>Recorre esta historia con parallax, música original, sonidos y stickers</h3>
-                <p>Entra al micrositio propio de este Memento con modo Revista Parallax, modo Wrapped, narración en voz y vinilo interactivo.</p>
-              </div>
-              <button
-                type="button"
-                className="functional-button functional-button-primary"
-                disabled={loadingWebStory}
-                onClick={() => void openInteractiveWebStory(latestTimeline)}
-              >
-                <Icon name="sparkles" />
-                {loadingWebStory ? "Abriendo experiencia…" : "Entrar a la web interactiva"}
-              </button>
-            </section>
+            <>
+              <section className="functional-web-hero-banner">
+                <div>
+                  <p className="functional-kicker">WEB INTERACTIVA GENERADA POR IA</p>
+                  <h3>Recorre esta historia con parallax, música original, sonidos y stickers</h3>
+                  <p>Entra al micrositio propio de este Memento con modo Revista Parallax, modo Wrapped, narración en voz y vinilo interactivo.</p>
+                </div>
+                <div className="functional-web-hero-actions">
+                  <button
+                    type="button"
+                    className="functional-button functional-button-primary"
+                    disabled={loadingWebStory}
+                    onClick={() => void openInteractiveWebStory(latestTimeline)}
+                  >
+                    <Icon name="sparkles" />
+                    {loadingWebStory ? "Abriendo experiencia…" : "Entrar a la web interactiva"}
+                  </button>
+                  {(isOwner || shareStatus?.enabled) && (
+                    <button
+                      type="button"
+                      className="functional-button functional-button-ghost"
+                      disabled={shareBusy}
+                      onClick={() => void shareWebStory()}
+                    >
+                      <Icon name="link" />
+                      {shareBusy ? "Preparando enlace…" : shareStatus?.enabled ? "Copiar enlace público" : "Compartir sin iniciar sesión"}
+                    </button>
+                  )}
+                </div>
+              </section>
+              {shareStatus?.enabled && shareStatus.shareUrl && (
+                <div className="functional-public-share-bar">
+                  <div className="functional-public-share-info">
+                    <b>Enlace público activo (visible sin iniciar sesión)</b>
+                    <a href={shareStatus.shareUrl} target="_blank" rel="noopener noreferrer">{shareStatus.shareUrl}</a>
+                  </div>
+                  <div className="functional-public-share-actions">
+                    <button type="button" className="functional-button functional-button-light" disabled={shareBusy} onClick={() => void shareWebStory()}>
+                      <Icon name="link" /> Copiar
+                    </button>
+                    {isOwner && (
+                      <button type="button" className="functional-text-button" disabled={shareBusy} onClick={() => void disableWebStoryShare()}>
+                        Desactivar enlace
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </>
           )}
           <DeliverableCards items={{ timeline: latestTimeline, video: latestVideo, collage: latestCollage, cover: latestCover }} activeId={activeDeliverable?.id} onOpen={(item) => { if (item.kind === "timeline") { void openInteractiveWebStory(item); } else { setActiveDeliverable(item); setTab("outputs"); } }} />
           {activeDeliverable?.kind === "video" && !webStoryOpen && <section className="functional-preview-card" id="deliverable-preview"><div className="functional-preview-heading"><div><p className="functional-kicker">VIDEO EDITORIAL SIN MARCA DE AGUA</p><h3>Tu video MP4</h3></div><button className="functional-icon-button" onClick={() => setActiveDeliverable(null)} aria-label="Cerrar vista previa"><Icon name="close" /></button></div>{activeDeliverable.url && <video className="functional-video" src={activeDeliverable.url} controls playsInline />}{activeDeliverable.downloadUrl && <a className="functional-download" href={activeDeliverable.downloadUrl}>Descargar video MP4 <Icon name="chevron-down" /></a>}</section>}
@@ -645,6 +807,9 @@ export default function App() {
       <MementoWebStory
         deliverable={activeDeliverable}
         workspace={workspace}
+        shareUrl={shareStatus?.enabled ? shareStatus.shareUrl : null}
+        canShare={isOwner}
+        onShare={shareWebStory}
         onClose={() => setWebStoryOpen(false)}
       />
     )}
