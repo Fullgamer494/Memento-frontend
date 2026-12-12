@@ -31,6 +31,7 @@
   --radius-control: 14px;
   --radius-card: 24px;
   --radius-panel: 32px;
+  --title-card: clamp(28px, 2.4vw, 34px);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
